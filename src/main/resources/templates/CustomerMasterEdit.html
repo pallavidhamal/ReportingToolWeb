@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html data-bs-theme="dark" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>RV Inventory | Customer Master</title>
+
+
+
+<div th:replace="~{fragments/layouts/head-page-meta}"></div>
+<div th:replace="~{fragments/layouts/head-css}"></div> 
+
+<body>
+<span id="error_block"></span> 
+<span id="success_block"></span> 
+
+	<div th:replace="~{fragments/layouts/layout-vertical}"></div>  
+
+	<div class="pc-container">
+	  	<div class="pc-content">
+	       <!-- [ breadcrumb ] start -->
+	  		<div class="page-header">
+         		<!--<div class="page-block">
+           		<div class="page-header-title">
+             			<h3 class="mb-0 font-medium">Edit Customer</h3>
+           		</div>
+         		</div>-->
+	       	</div>
+			<div class="grid grid-cols-12 gap-x-6">
+				   <!-- [ sample-page ] start -->
+		   		<div class="col-span-12">
+		     		<div class="card">
+		       			<div class="card-header">
+							<div class="col-span-12">
+								<!--<a href="addCustomer" class="btn btn-sm btn-primary float-end">Add</a>-->
+								<h3 class="mb-0 font-medium">Edit Customer</h3>
+							</div>
+							<!--<div class="border-bottom-span"></div>-->
+		       			</div>
+		       			<div class="card-body">
+							<div class="col-span-12 xl:col-span-8 md:col-span-6">
+			            		<div class="card table-card">
+			              			<div class="card-body">
+						    			<div class="row mt-4 mb-4">
+							    			<div class="col-md-6 pr-0">
+							    				<div class="row">
+			                                       <!-- <div class="col-md-2">
+			                                            <label class="form-label">Title</label>
+			                                            <select name="titles" id="editCustomerTitle"
+			                                                class="form-input form-control">
+			                                                <option value="Mr.">Mr.</option>
+			                                                <option value="Mrs.">Mrs.</option>
+			                                                <option value="Ms.">Ms.</option>
+			                                            </select>
+			                                        </div>-->
+			                                        <div class="col-md-3 pl-0">
+			                                            <label class="form-label">First Name <span class="red">*</span></label>
+			                                            <input type="text" id="editCustomerFirstName"
+			                                                class="form-input form-control">
+			                                        </div>
+			                                        <div class="col-md-3 pl-0">
+			                                            <label class="form-label">Last Name <span class="red">*</span></label>
+			                                            <input type="text" id="editCustomerLastName"
+			                                                class="form-input form-control">
+			                                        </div>
+			                                        <div class="col-md-3 pl-0">
+			                                            <label class="form-label">Company Name <span class="red">*</span></label>
+			                                            <input type="text" id="editCustomerCompanyName"
+			                                                class="form-input form-control" oninput="concatNameLoc()">
+			                                        </div>
+
+													<div class="col-md-3 pl-0">
+								    					<label class="form-label">Location<span class="red">*</span></label>
+								    					<input type="text" id="editCustomerCompanyLoc" class="form-input form-control" oninput="concatNameLoc()">
+								    				</div>
+													<div class="col-md-3 pl-0">
+								    					<label class="form-label">Company Location <span class="red">*</span></label>
+								    					<input type="text" disabled id="editCustomerCompanyNameLoc" class="form-input form-control">
+								    				</div>													
+													
+													
+			                                    </div>
+			                                </div>
+			                                <div class="col-md-6 pl-0">
+			                                    <div class="row">
+			                                        <div class="col-md-3">
+			                                            <label class="form-label">Email Id</label>
+			                                            <input type="text" id="editCustomerEmailId" class="form-input form-control">
+			                                        </div>
+			                                        <div class="col-md-3 pl-0">
+			                                            <label class="form-label">Phone Number <span class="red">*</span></label>
+			                                            <input type="text" id="editCustomerPhone" class="form-input form-control integer">
+			                                        </div>
+			                                    </div>
+			                                </div>
+			                            </div>
+										<div class="row">
+	                                        <div class="col-md-4">
+	                                            <!-- <label class="form-label">GST registration no.<span class="red">*</span></label>
+	                                            <input type="text" id="editCustomerGstRegNo"
+	                                                class="form-input form-control"> -->
+	                                            <label class="form-label">GST Registration Type. </label>
+												<select name="gstRegType" id="editCustomerGstRegType" class="form-input form-control">
+													<option value="0">Select a GST Registration Type</option>
+													<option value="GST Registered - Regular">GST Registered - Regular</option>
+													<option value="GST Registered - Composition">GST Registered - Composition</option>
+													<option value="GST unregistered">GST unregistered</option>
+													<option value="Overseas">Overseas</option>
+													<option value="Consumer">Consumer</option>
+													<option value="SEZ">SEZ</option>
+													<option value="Deemed exports - EOU's, STP's, EHTP's etc">Deemed exports - EOU's, STP's, EHTP's etc</option>
+												</select>
+	                                        </div>
+	                                        <div class="col-md-2 pl-0">
+	                                            <label class="form-label">GSTIN</label>
+	                                            <input type="text" id="editCustomerGstIN" class="form-input form-control">
+	                                        </div>
+	                                        <div class="col-md-2 pl-0">
+	                                            <label class="form-label">Tax registration No.</label>
+	                                            <input type="text" id="editCustomerTaxRegNo"
+	                                                class="form-input form-control">
+	                                        </div>
+	                                        <div class="col-md-2 pl-0">
+	                                            <label class="form-label">CST registration No.</label>
+	                                            <input type="text" id="editCustomerCstRegNo"
+	                                                class="form-input form-control">
+	                                        </div>
+	                                        <div class="col-md-2 pl-0">
+	                                            <label class="form-label">Pan No.<span class="red">*</span></label>
+	                                            <input type="text" id="editCustomerPanNo" class="form-input form-control">
+	                                        </div>
+	                                    </div>
+	                                    <div class="row">
+	                                        <div class="col-md-2">
+	                                            <label class="form-label">City</label>
+	                                            <input type="text" id="editCustomerBillCity"
+	                                                class="form-input form-control">
+	                                        </div>
+	                                        <div class="col-md-2 pl-0">
+	                                            <label class="form-label">State</label>
+	                                            <input type="text" id="editCustomerBillState"
+	                                                class="form-input form-control">
+	                                        </div>
+	                                        <div class="col-md-2 pl-0">
+	                                            <label class="form-label">Country</label>
+	                                            <input type="text" id="editCustomerBillCountry"
+	                                                class="form-input form-control">
+	                                        </div>
+	                                        <div class="col-md-2 pl-0">
+	                                            <label class="form-label">Pincode</label>
+	                                            <input type="text" id="editCustomerBillPin" class="form-input form-control">
+	                                        </div>
+	                                        <div class="col-md-4 pl-0">
+	                                            <label class="form-label">Full Address</label>
+	                                            <textarea type="text" id="editCustomerBillAdd"
+	                                                class="form-input form-control"></textarea>
+	                                        </div>
+	                                    </div>
+                                	</div>
+                            	</div>
+	                            <div class="row mt-4">
+	                                <div class="col-md-12">
+										<button type="button" id="editCustomerSubmit" class="btn btn-Submit">Submit</button>
+				    					<button class="btn btn-Back"  onclick="history.back()"> Back</button>
+	                                </div>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>
+        		</div>
+			</div>
+		</div>
+	</div>
+<div th:replace="~{fragments/layouts/footer-block}"></div>
+<div th:replace="~{fragments/layouts/footer-js}"></div>
+<script th:src="@{/js/pagejs/customerMasterEdit.js}"></script>
+</body>
+</html>

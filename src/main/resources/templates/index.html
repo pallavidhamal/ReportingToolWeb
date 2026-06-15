@@ -1,0 +1,403 @@
+<!doctype html>
+<html data-bs-theme="dark" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org">
+  <!-- [Head] start -->
+
+  <head>
+   <!-- @@include('../layouts/head-page-meta.html', {'title': 'Home'})
+    @@include('../layouts/head-css.html')-->
+	
+  </head>
+  <!-- [Head] end -->
+  <!-- [Body] Start -->
+  
+  <!--<div th:replace="~{fragments/newHeaderJS}"></div>
+  <div th:replace="~{fragments/layouts/head-page-meta}"></div>
+  <div th:replace="~{fragments/layouts/head-css}"></div>  
+  -->
+  <th:block th:replace="~{fragments/layouts/head-page-meta}"></th:block>
+  <th:block th:replace="~{fragments/layouts/head-css}"></th:block>
+  
+  <body>
+  <!--  @@include('../layouts/layout-vertical.html')
+	<div th:replace="~{fragments/layouts/layout-vertical}"></div>  -->
+	<th:block th:replace="~{fragments/layouts/layout-vertical}"></th:block>
+    <!-- [ Main Content ] start -->
+    <div class="pc-container">
+      <div class="pc-content">
+       <!-- @@include('../layouts/breadcrumb.html', {'breadcrumb-item': 'Dashboard', 'breadcrumb-item-active': 'Default'})-->
+<!--		<div th:replace="~{fragments/layouts/breadcrumb}"></div>-->  
+        <!-- [ Main Content ] start -->
+        <div class="grid grid-cols-12 gap-x-6">
+          <div class="col-span-12 xl:col-span-4 md:col-span-6">
+            <div class="card">
+              <div class="card-header !pb-0 !border-b-0">
+        		<h5> Total Stock</h5>
+              </div>
+              <div class="card-body">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <h3 class="font-light flex items-center mb-0">
+                    <i class="feather icon-arrow-up text-success-500 text-[30px] mr-1.5"></i>
+                     40
+                  </h3>
+                </div>
+               <!-- <div class="w-full bg-theme-bodybg rounded-lg h-1.5 mt-6 dark:bg-themedark-bodybg">
+                  <div class="bg-theme-bg-1 h-full rounded-lg shadow-[0_10px_20px_0_rgba(0,0,0,0.3)]" role="progressbar"
+                    style="width: 75%"></div>
+                </div>-->
+              </div>
+            </div>
+          </div>
+		  <div class="col-span-12 xl:col-span-4 md:col-span-6">
+	          <div class="card">
+	            <div class="card-header !pb-0 !border-b-0">
+	      		<h5> Out Of Stock</h5>
+	            </div>
+	            <div class="card-body">
+	              <div class="flex items-center justify-between gap-3 flex-wrap">
+	                <h3 class="font-light flex items-center mb-0">
+	                  <i class="feather icon-arrow-up text-success-500 text-[30px] mr-1.5"></i>
+	                   10
+	                </h3>
+	              </div>
+	             <!-- <div class="w-full bg-theme-bodybg rounded-lg h-1.5 mt-6 dark:bg-themedark-bodybg">
+	                <div class="bg-theme-bg-1 h-full rounded-lg shadow-[0_10px_20px_0_rgba(0,0,0,0.3)]" role="progressbar"
+	                  style="width: 75%"></div>
+	              </div>-->
+	            </div>
+	          </div>
+	        </div>
+          <div class="col-span-12 xl:col-span-4 md:col-span-6">
+            <div class="card">
+              <div class="card-header !pb-0 !border-b-0">
+                <h5>OP Monthly Received</h5>
+              </div>
+              <div class="card-body">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <h3 class="font-light flex items-center mb-0">
+                    <i class="feather icon-arrow-down text-danger-500 text-[30px] mr-1.5"></i>
+                    &#8377; 2542000.32
+                  </h3>
+                 <!-- <p class="mb-0">36%</p>-->
+                </div>
+                <!--<div class="w-full bg-theme-bodybg rounded-lg h-1.5 mt-6 dark:bg-themedark-bodybg">
+                  <div class="bg-theme-bg-2 h-full rounded-lg shadow-[0_10px_20px_0_rgba(0,0,0,0.3)]" role="progressbar"
+                    style="width: 35%"></div>
+                </div>-->
+              </div>
+            </div>
+          </div>
+		  <div class="col-span-12 xl:col-span-4 md:col-span-6">
+	          <div class="card">
+	            <div class="card-header !pb-0 !border-b-0">
+	              <h5>OP Yearly Received</h5>
+	            </div>
+	            <div class="card-body">
+	              <div class="flex items-center justify-between gap-3 flex-wrap">
+	                <h3 class="font-light flex items-center mb-0">
+	                  <i class="feather icon-arrow-down text-danger-500 text-[30px] mr-1.5"></i>
+	                  &#8377; 38142000.32
+	                </h3>
+	               <!-- <p class="mb-0">36%</p>-->
+	              </div>
+	             <!-- <div class="w-full bg-theme-bodybg rounded-lg h-1.5 mt-6 dark:bg-themedark-bodybg">
+	                <div class="bg-theme-bg-2 h-full rounded-lg shadow-[0_10px_20px_0_rgba(0,0,0,0.3)]" role="progressbar"
+	                  style="width: 35%"></div>
+	              </div>-->
+	            </div>
+	          </div>
+	        </div>
+		  <div class="col-span-12 xl:col-span-4 md:col-span-6">
+              <div class="card">
+                <div class="card-header !pb-0 !border-b-0">
+                  <h5>Monthly Sales</h5>
+                </div>
+                <div class="card-body">
+                  <div class="flex items-center justify-between gap-3 flex-wrap">
+                    <h3 class="font-light flex items-center mb-0">
+                      <i class="feather icon-arrow-down text-danger-500 text-[30px] mr-1.5"></i>
+                      &#8377; 2942000.32
+                    </h3>
+                   <!-- <p class="mb-0">36%</p>-->
+                  </div>
+                  <!--<div class="w-full bg-theme-bodybg rounded-lg h-1.5 mt-6 dark:bg-themedark-bodybg">
+                    <div class="bg-theme-bg-2 h-full rounded-lg shadow-[0_10px_20px_0_rgba(0,0,0,0.3)]" role="progressbar"
+                      style="width: 35%"></div>
+                  </div>-->
+                </div>
+              </div>
+            </div>
+          <div class="col-span-12 xl:col-span-4 md:col-span-6">
+            <div class="card">
+              <div class="card-header !pb-0 !border-b-0">
+                <h5>Yearly Sales</h5>
+              </div>
+              <div class="card-body">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <h3 class="font-light flex items-center mb-0">
+                    <i class="feather icon-arrow-up text-success-500 text-[30px] mr-1.5"></i>
+                    &#8377; 80000638.32
+                  </h3>
+                  <!--<p class="mb-0">80%</p>-->
+                </div>
+                <!--<div class="w-full bg-theme-bodybg rounded-lg h-1.5 mt-6 dark:bg-themedark-bodybg">
+                  <div class="bg-theme-bg-1 h-full rounded-lg shadow-[0_10px_20px_0_rgba(0,0,0,0.3)]" role="progressbar"
+                    style="width: 80%"></div>
+                </div>-->
+              </div>
+            </div>
+          </div>
+		  
+         <!-- <div class="col-span-12 xl:col-span-4">
+            <div class="card card-social">
+              <div class="card-body border-b border-theme-border dark:border-themedark-border">
+                <div class="flex items-center justify-center">
+                  <div class="shrink-0">
+                    <i class="fab fa-facebook-f text-primary-500 text-[36px]"></i>
+                  </div>
+                  <div class="grow ltr:text-right rtl:text-left">
+                    <h3 class="mb-2">12,281</h3>
+                    <h5 class="text-success-500 mb-0">+7.2% <span class="text-muted">Total Likes</span></h5>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="grid grid-cols-12 gap-x-6">
+                  <div class="col-span-6">
+                    <h6 class="text-center mb-2.5"><span class="text-muted m-r-5">Target:</span>35,098</h6>
+                    <div class="w-full bg-theme-bodybg rounded-lg h-1.5 dark:bg-themedark-bodybg">
+                      <div class="bg-theme-bg-1 h-full rounded-lg shadow-[0_10px_20px_0_rgba(0,0,0,0.3)]" role="progressbar" style="width: 60%"></div>
+                    </div>
+                  </div>
+                  <div class="col-span-6">
+                    <h6 class="text-center mb-2.5"><span class="text-muted m-r-5">Duration:</span>350</h6>
+                    <div class="w-full bg-theme-bodybg rounded-lg h-1.5 dark:bg-themedark-bodybg">
+                      <div class="bg-theme-bg-2 h-full rounded-lg shadow-[0_10px_20px_0_rgba(0,0,0,0.3)]" role="progressbar" style="width: 45%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-span-12 xl:col-span-4 md:col-span-6">
+            <div class="card card-social">
+              <div class="card-body border-b border-theme-border dark:border-themedark-border">
+                <div class="flex items-center justify-center">
+                  <div class="shrink-0">
+                    <i class="fab fa-twitter text-primary-500 text-[36px]"></i>
+                  </div>
+                  <div class="grow ltr:text-right rtl:text-left">
+                    <h3 class="mb-2">11,200</h3>
+                    <h5 class="text-purple-500 mb-0">+6.2% <span class="text-muted">Total Likes</span></h5>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="grid grid-cols-12 gap-x-6">
+                  <div class="col-span-6">
+                    <h6 class="text-center mb-2.5"><span class="text-muted m-r-5">Target:</span>34,185</h6>
+                    <div class="w-full bg-theme-bodybg rounded-lg h-1.5 dark:bg-themedark-bodybg">
+                      <div class="bg-success-500 h-full rounded-lg shadow-[0_10px_20px_0_rgba(0,0,0,0.3)]" role="progressbar" style="width: 40%"></div>
+                    </div>
+                  </div>
+                  <div class="col-span-6">
+                    <h6 class="text-center mb-2.5"><span class="text-muted m-r-5">Duration:</span>800</h6>
+                    <div class="w-full bg-theme-bodybg rounded-lg h-1.5 dark:bg-themedark-bodybg">
+                      <div class="bg-primary-500 h-full rounded-lg shadow-[0_10px_20px_0_rgba(0,0,0,0.3)]" role="progressbar" style="width: 70%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-span-12 xl:col-span-4 md:col-span-6">
+            <div class="card card-social">
+              <div class="card-body border-b border-theme-border dark:border-themedark-border">
+                <div class="flex items-center justify-center">
+                  <div class="shrink-0">
+                    <i class="fab fa-google-plus-g text-danger-500 text-[36px]"></i>
+                  </div>
+                  <div class="grow ltr:text-right rtl:text-left">
+                    <h3 class="mb-2">10,500</h3>
+                    <h5 class="text-purple-500 mb-0">+5.9% <span class="text-muted">Total Likes</span></h5>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="grid grid-cols-12 gap-x-6">
+                  <div class="col-span-6">
+                    <h6 class="text-center mb-2.5"><span class="text-muted m-r-5">Target:</span>25,998</h6>
+                    <div class="w-full bg-theme-bodybg rounded-lg h-1.5 dark:bg-themedark-bodybg">
+                      <div class="bg-theme-bg-1 h-full rounded-lg shadow-[0_10px_20px_0_rgba(0,0,0,0.3)]" role="progressbar" style="width: 80%"></div>
+                    </div>
+                  </div>
+                  <div class="col-span-6">
+                    <h6 class="text-center mb-2.5"><span class="text-muted m-r-5">Duration:</span>900</h6>
+                    <div class="w-full bg-theme-bodybg rounded-lg h-1.5 dark:bg-themedark-bodybg">
+                      <div class="bg-theme-bg-2 h-full rounded-lg shadow-[0_10px_20px_0_rgba(0,0,0,0.3)]" role="progressbar" style="width: 50%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-span-12 xl:col-span-4 md:col-span-6">
+            <div class="card user-list">
+              <div class="card-header">
+                <h5>Rating</h5>
+              </div>
+              <div class="card-body">
+                <div class="flex items-center justify-between gap-1 mb-5">
+                  <h2 class="font-light flex items-center m-0">
+                    4.7
+                    <i class="fas fa-star text-[10px] ml-2.5 text-warning-500"></i>
+                  </h2>
+                  <h6 class="flex items-center m-0">
+                    0.4
+                    <i class="fas fa-caret-up text-success text-[22px] ml-2.5"></i>
+                  </h6>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h6 class="flex items-center gap-1">
+                    <i class="fas fa-star text-[10px] mr-2.5 text-warning-500"></i>
+                    5
+                  </h6>
+                  <h6>384</h6>
+                </div>
+                <div class="w-full bg-theme-bodybg rounded-lg h-1.5 mb-6 mt-3 dark:bg-themedark-bodybg">
+                  <div
+                    class="bg-theme-bg-1 h-full rounded-lg shadow-[0_10px_20px_0_rgba(0,0,0,0.3)]"
+                    role="progressbar"
+                    style="width: 70%"
+                  ></div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h6 class="flex items-center gap-1">
+                    <i class="fas fa-star text-[10px] mr-2.5 text-warning-500"></i>
+                    4
+                  </h6>
+                  <h6>145</h6>
+                </div>
+                <div class="w-full bg-theme-bodybg rounded-lg h-1.5 mb-6 mt-3 dark:bg-themedark-bodybg">
+                  <div
+                    class="bg-theme-bg-1 h-full rounded-lg shadow-[0_10px_20px_0_rgba(0,0,0,0.3)]"
+                    role="progressbar"
+                    style="width: 35%"
+                  ></div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h6 class="flex items-center gap-1">
+                    <i class="fas fa-star text-[10px] mr-2.5 text-warning-500"></i>
+                    3
+                  </h6>
+                  <h6>24</h6>
+                </div>
+                <div class="w-full bg-theme-bodybg rounded-lg h-1.5 mb-6 mt-3 dark:bg-themedark-bodybg">
+                  <div
+                    class="bg-theme-bg-1 h-full rounded-lg shadow-[0_10px_20px_0_rgba(0,0,0,0.3)]"
+                    role="progressbar"
+                    style="width: 25%"
+                  ></div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h6 class="flex items-center gap-1">
+                    <i class="fas fa-star text-[10px] mr-2.5 text-warning-500"></i>
+                    2
+                  </h6>
+                  <h6>1</h6>
+                </div>
+                <div class="w-full bg-theme-bodybg rounded-lg h-1.5 mb-6 mt-3 dark:bg-themedark-bodybg">
+                  <div
+                    class="bg-theme-bg-1 h-full rounded-lg shadow-[0_10px_20px_0_rgba(0,0,0,0.3)]"
+                    role="progressbar"
+                    style="width: 10%"
+                  ></div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h6 class="flex items-center gap-1">
+                    <i class="fas fa-star text-[10px] mr-2.5 text-warning-500"></i>
+                    1
+                  </h6>
+                  <h6>0</h6>
+                </div>
+                <div class="w-full bg-theme-bodybg rounded-lg h-1.5 mt-4 dark:bg-themedark-bodybg">
+                  <div
+                    class="bg-theme-bg-1 h-full rounded-lg shadow-[0_10px_20px_0_rgba(0,0,0,0.3)]"
+                    role="progressbar"
+                    style="width: 0%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div-->
+		  <div class="col-span-12 xl:col-span-6 md:col-span-6">
+              <div class="card table-card">
+                <div class="card-header">
+                  <h5>PO Details</h5>
+                </div>
+                <div class="card-body">
+                  <div class="table-responsive">
+  					<table id="purchaseProducts" class="display table table-border " style="width: 100%">
+  					<thead class="thead-light">
+                          <tr>
+                              <th>Purchase Order NO</th>
+  							  <th>PO Date</th>
+                              <th>Total Amount(INR)</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="unread"><td>PO-2601-0050</td><td>2026-01-17</td><td>5776.00</td></tr>
+						<tr class="unread"><td>PO-2601-0049</td><td>2026-01-17</td><td>6776.00</td></tr>
+						<tr class="unread"><td>PO-2601-0048</td><td>2026-01-16</td><td>5006.00</td></tr>
+						<tr class="unread"><td>PO-2601-0047</td><td>2026-01-15</td><td>8776.00</td></tr>
+						<tr class="unread"><td>PO-2601-0046</td><td>2026-01-15</td><td>15776.00</td></tr>
+						<tr class="unread"><td>PO-2601-0045</td><td>2026-01-14</td><td>45776.00</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <div class="col-span-12 xl:col-span-6 md:col-span-6">
+            <div class="card table-card">
+              <div class="card-header">
+                <h5>Stock Detail</h5>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+					<table id="purchaseProducts" class="display table table-border " style="width: 100%">
+					<thead class="thead-light">
+                        <tr>
+                            <th>Material</th>
+                            <th>Unit In Hold</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="unread"><td>cement</td><td>200</td></tr>
+					  <tr class="unread"><td>sand</td><td>250</td></tr>
+					  <tr class="unread"><td>Coarse Aggregate</td><td>351</td></tr>
+					  <tr class="unread"><td>Fine Aggregate</td><td>367</td></tr>
+					  <tr class="unread"><td>Water</td><td>451</td></tr>
+					  <tr class="unread"><td>Admixtures</td><td>175</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- [ Main Content ] end -->
+      </div>
+    </div>
+    <!-- [ Main Content ] end -->
+<!--    @@include('../layouts/footer-block.html') 
+    @@include('../layouts/footer-js.html')-->
+	<div th:replace="~{fragments/layouts/footer-block}"></div>
+	<div th:replace="~{fragments/layouts/footer-js}"></div>
+  </body>
+  <!-- [Body] end -->
+</html>

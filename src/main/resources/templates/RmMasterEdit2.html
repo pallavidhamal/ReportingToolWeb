@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>RV Inventory | Ram Material Master</title>
+
+<div th:replace="~{fragments/headerJS}"></div>  
+
+
+
+<body id="page-top">
+	<span id="error_block"></span> 
+	<span id="success_block"></span> 
+	
+ 	<div th:replace="~{fragments/defaultMenu}"></div>
+	<div th:replace="~{fragments/defaultHeader}"></div>
+	<!--	
+	<div th:replace="~{fragments/admin_navbar}"></div>
+		<tiles:insertAttribute name="menu" />
+	  	<tiles:insertAttribute name="header" />
+ --> 
+  	<div id="wrapper" class="asd" style="margin-left: 260px; -webkit-transition-duration: 0.1s;"> 
+	<div class="container-fluid" >
+		<form id="editProductCategory">
+	    <div class="row mt-4">
+	    	<div class="col-md-12">
+	    		<div class="white-layer mb-8">
+	    		<div class="row">
+	    				<div class="col-md-12">
+	    					<h3 class="sub-hd-master">Edit Ram Material</h3>
+	    				</div>
+	    		</div>
+	    		
+	    		<div class="row">
+	    				
+	    				<div class="col-md-5">
+	    					<label class="form-label">Ram Material Name<span class="red">*</span></label>
+	    					<input type="text" class="form-input form-control" id="productCatName">
+	    				</div>
+	    				
+	    				
+	    		</div>
+	    		
+	    		<div class="row mt-4">
+	    				<div class="col-md-12">
+	    					<input type="submit" class="btn form-btn" value="Submit">
+	    					<button class="btn form-btn" onclick="history.back()"> Back</button>
+	    				</div>
+	    		</div>
+						
+	    			
+	    		</div>
+	    	</div>
+	    </div>
+	   </form>
+    </div>
+	<script th:src="@{/js/pagejs/productCategoryMasterEdit.js}"></script>
+</div>
+		<div th:replace="~{fragments/defaultFooter}"></div> 
+</body>
+</html>

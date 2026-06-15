@@ -1,0 +1,331 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>RMC Login</title>
+
+	<link th:href="@{/images/logo.png}" type="image/x-icon" rel="icon">
+	<link th:href="@{/css/bootstrap.min.css}" type="text/css" rel="stylesheet">
+
+	<script th:src="@{/js/jquery.min.js}"></script> 
+	<script th:src="@{/js/popper.min.js}"></script> 
+	<script th:src="@{/js/bootstrap.min.js}"></script>
+
+	<script th:src="@{/js/_helpers/msgBlock.js}"></script>
+	<script th:src="@{/js/_helpers/api-url.js}"></script>
+	<script th:src="@{/js/_service/validatePage.js}"></script>
+
+	<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+	margin:0;
+	padding:0;
+	box-sizing:border-box;
+}
+
+body {
+	font-family: 'Poppins', sans-serif;
+	background: #0d0d0d;
+	min-height: 100vh;
+	overflow: hidden;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	position: relative;
+	color: white;
+}
+
+/* ================= LOADER ================= */
+
+#loader{
+	position:fixed;
+	width:100%;
+	height:100vh;
+	background:#0d0d0d;
+	display:flex;
+	flex-direction:column;
+	justify-content:center;
+	align-items:center;
+	z-index:9999;
+	transition:opacity 1.2s ease, visibility 1.2s ease;
+}
+
+#loader.fade-out{
+	opacity:0;
+	visibility:hidden;
+}
+
+.loader-title{
+	color:#ff8c00;
+	font-size:40px;
+	letter-spacing:3px;
+	margin-bottom:50px;
+}
+
+.loader-drum{
+	width:120px;
+	height:120px;
+	border-radius:50%;
+	border:12px solid #333;
+	border-top:12px solid #ff8c00;
+	animation:rotateDrum 1.5s linear infinite;
+}
+
+.loader-text{
+	margin-top:40px;
+	color:#888;
+	letter-spacing:2px;
+}
+
+/* ================= INDUSTRIAL BACKGROUND ================= */
+
+body::before{
+	content:"";
+	position:absolute;
+	width:100%;
+	height:100%;
+	background-image:
+		linear-gradient(rgba(255,140,0,0.05) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255,140,0,0.05) 1px, transparent 1px);
+	background-size:60px 60px;
+}
+
+/* PLANT */
+.plant {
+	position:absolute;
+	bottom:0;
+	width:100%;
+	height:200px;
+	background:#817d7a42;
+	clip-path:polygon(0% 100%, 0% 60%, 10% 60%, 15% 40%, 20% 60%, 30% 60%, 
+					  35% 50%, 40% 60%, 50% 60%, 55% 30%, 60% 60%, 
+					  70% 60%, 75% 45%, 80% 60%, 100% 60%, 100% 100%);
+}
+
+/* SMOKE */
+.smoke{
+	position:absolute;
+	bottom:180px;
+	left:55%;
+	width:15px;
+	height:15px;
+	background:rgba(255,255,255,0.2);
+	border-radius:50%;
+	animation: smokeUp 4s infinite ease-in-out;
+}
+
+@keyframes smokeUp{
+	0%{transform:translateY(0) scale(1); opacity:0.4;}
+	100%{transform:translateY(-150px) scale(2); opacity:0;}
+}
+
+/* CRANE */
+.crane {
+	position:absolute;
+	top:80px;
+	left:10%;
+	width:300px;
+	height:5px;
+	background:#444;
+}
+
+.hook {
+	position:absolute;
+	top:85px;
+	left:25%;
+	width:4px;
+	height:120px;
+	background:#555;
+	animation: hookMove 4s ease-in-out infinite;
+}
+
+.hook::after{
+	content:"";
+	position:absolute;
+	bottom:-10px;
+	left:-6px;
+	width:15px;
+	height:15px;
+	border:3px solid #ff8c00;
+	border-radius:50%;
+}
+
+@keyframes hookMove{
+	0%,100%{transform:translateY(0);}
+	50%{transform:translateY(30px);}
+}
+
+/* TRUCK */
+.truck {
+	position:absolute;
+	bottom:60px;
+	left:-250px;
+	width:200px;
+	height:60px;
+	background:#222;
+	border-radius:8px;
+	animation: moveTruck 14s linear infinite;
+}
+
+.mixer {
+	position:absolute;
+	width:50px;
+	height:50px;
+	background:#333;
+	border-radius:50%;
+	top:-25px;
+	right:-60px;
+	border:5px solid #ff8c00;
+	animation: rotateDrum 2s linear infinite;
+}
+
+.wheel {
+	position:absolute;
+	bottom:-15px;
+	width:30px;
+	height:30px;
+	background:#111;
+	border:5px solid #ff8c00;
+	border-radius:50%;
+	animation: rotateWheel 1s linear infinite;
+}
+
+.wheel.left { left:20px; }
+.wheel.right { right:20px; }
+
+@keyframes moveTruck {
+	0% { left:-250px; }
+	100% { left:110%; }
+}
+
+@keyframes rotateWheel {
+	100% { transform: rotate(360deg); }
+}
+
+@keyframes rotateDrum {
+	100% { transform: rotate(360deg); }
+}
+
+/* LOGIN CARD */
+.glass-card {
+	background: rgba(20,20,20,0.96);
+	border-radius: 15px;
+	border: 1px solid rgba(255,140,0,0.2);
+	box-shadow: 0 0 40px rgba(0,0,0,0.8);
+	width: 90%;
+	max-width: 400px;
+	padding: 2.5rem;
+	position: relative;
+	z-index: 10;
+	opacity:0;
+	transition:opacity 1.5s ease;
+}
+
+.glass-card.show{
+	opacity:1;
+}
+
+.title {
+	color: #ff8c00;
+}
+
+.input-field {
+	background: #111;
+	border: 1px solid #333;
+	border-radius: 6px;
+	padding: 12px 15px;
+	color: white;
+	width: 100%;
+}
+
+.input-field:focus {
+	border-color: #ff8c00;
+	outline: none;
+	box-shadow: 0 0 8px #ff8c00;
+}
+
+.btn-login {
+	background: #ff8c00;
+	color: black;
+	border-radius: 6px;
+	padding: 12px 0;
+	border: none;
+	font-weight: 600;
+}
+
+.btn-login:hover {
+	background: white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+	<div class="loader-title">RV CONSTRUCTIONS</div>
+	<div class="loader-drum"></div>
+	<div class="loader-text">Preparing RMC System...</div>
+</div>
+
+<span id="error_block"></span> 
+<span id="success_block"></span> 
+
+<!-- Background Animations -->
+<div class="crane"></div>
+<div class="hook"></div>
+<div class="smoke"></div>
+
+<div class="truck">
+	<div class="mixer"></div>
+	<div class="wheel left"></div>
+	<div class="wheel right"></div>
+</div>
+
+<div class="plant"></div>
+
+<!-- Login Card -->
+<div class="glass-card" id="loginCard">
+	<div class="text-center mb-6">
+		<h1 class="text-3xl font-bold title mb-2">RV Login</h1>
+		<p class="text-gray-400 text-sm">Ready Mix Concrete Management System</p>
+	</div>
+
+	<form class="space-y-4" id="loginForm" novalidate>
+		<div>
+			<label class="text-sm text-gray-400">UserName</label>
+			<input type="text" id="email" name="email"
+				class="input-field mt-1"
+				placeholder="Enter your UserName" required>
+		</div>
+
+		<div>
+			<label class="text-sm text-gray-400">Password</label>
+			<input type="password" id="password" name="password"
+				class="input-field mt-1"
+				placeholder="Enter your password" required>
+		</div>
+
+		<button type="submit" class="w-full btn-login mt-3">
+			LOGIN
+		</button>
+	</form>
+</div>
+
+<script>
+window.addEventListener("load", function(){
+	setTimeout(function(){
+		document.getElementById("loader").classList.add("fade-out");
+		document.getElementById("loginCard").classList.add("show");
+	}, 1000);
+});
+</script>
+
+<script th:src="@{/js/pagejs/login.js}"></script>
+</body>
+</html>

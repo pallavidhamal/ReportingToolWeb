@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html data-bs-theme="dark" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>RV Inventory | User Master</title>
+
+
+<div th:replace="~{fragments/layouts/head-page-meta}"></div>
+<div th:replace="~{fragments/layouts/head-css}"></div> 
+
+<body>
+<span id="error_block"></span> 
+<span id="success_block"></span> 
+
+	<div th:replace="~{fragments/layouts/layout-vertical}"></div>  
+
+ <div class="pc-container">
+  	<div class="pc-content">
+       <!-- [ breadcrumb ] start -->
+  		<div class="page-header">
+         		<!--<div class="page-block">
+           		<div class="page-header-title">
+             			<h3 class="mb-0 font-medium">Add Ram Material</h3>
+           		</div>
+         		</div>-->
+       	</div>
+		<div class="grid grid-cols-12 gap-x-6">
+			   <!-- [ sample-page ] start -->
+	   		<div class="col-span-12">
+	     		<div class="card">
+	       			<div class="card-header">
+						<div class="col-span-12">
+							<!--<a href="addCustomer" class="btn btn-sm btn-primary float-end">Add</a>-->
+							<h3 class="mb-0 font-medium">Edit User</h3>
+						</div>
+						<!--<div class="border-bottom-span"></div>-->
+	       			</div>
+	       			<div class="card-body">
+						<div class="col-span-12 xl:col-span-8 md:col-span-6">
+		            		<div class="card table-card">
+		              			<div class="card-body">
+					    			<div class="row mt-4 mb-4">
+						    			<div class="col-md-6 pr-0">
+		<!--						    		<div class="row">
+							    				<div class="col-md-5">
+							    					<label class="form-label">First Name<span class="red">*</span></label>
+							    					<input type="text" class="form-input form-control" id="fName">
+							    				</div>
+								    		</div>
+											<div class="row">
+							    				<div class="col-md-5">
+							    					<label class="form-label">Last Name<span class="red">*</span></label>
+							    					<input type="text" class="form-input form-control" id="lName">
+							    				</div>
+								    		</div>-->
+											<div class="row">
+							    				<div class="col-md-5">
+							    					<label class="form-label">User Name<span class="red">*</span></label>
+							    					<input type="text" class="form-input form-control onlycharacters" id="username">
+							    				</div>
+								    		</div>	
+											<!--<div class="row">
+								    			<div class="col-md-5">
+							    					<label class="form-label">Password<span class="red">*</span></label>
+							    					<input type="password" class="form-input form-control" id="password" disabled value="">
+							    				</div>
+								    		</div>	-->
+											<div class="row">
+							    				<div class="col-md-5">
+							    					<label class="form-label">Email<span class="red">*</span></label>
+							    					<input type="text" class="form-input form-control" id="email">
+							    				</div>
+											</div>
+											
+											<div class="row">
+												<div class="col-md-5">
+													<label class="form-label">Mobile<span class="red">*</span></label>
+													<input type="text" class="form-input form-control integer" id="mobile">
+												</div>
+											</div>											
+											
+											<div class="row">
+							    				<div class="col-md-5">
+													<label class="form-label">Role<span class="red">*</span></label>
+													<select name="titles" id="editRole" class="form-input  form-control" >
+																											
+											  		</select>	    				
+										  		</div>
+											</div>
+								    		<div class="row mt-4">
+							    				<div class="col-md-12">
+							    					<!--<input type="submit" class="btn form-btn" value="Submit">
+							    					<button class="btn form-btn" onclick="history.back()"> Back</button>-->
+													<button type="button" id="editUser" class="btn btn-Submit">Submit</button>
+													<button class="btn btn-Back"  onclick="history.back()"> Back</button>
+							    				</div>
+								    		</div>
+	    								</div>
+	    							</div>
+	    						</div>
+    						</div>
+						</div>
+		    		</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script th:src="@{/js/pagejs/userMasterEdit.js}"></script>
+<div th:replace="~{fragments/layouts/footer-block}"></div>
+<div th:replace="~{fragments/layouts/footer-js}"></div>
+
+</body>
+</html>

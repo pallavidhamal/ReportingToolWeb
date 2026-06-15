@@ -1,0 +1,458 @@
+var itemOptions;
+//$('#productCategory').select2();
+//$('#product').select2();  
+
+$(document).ready(function () {
+	
+	
+	getAllRmItems();
+	
+  var optionsData = "";
+   $.ajax({
+		    type: 'GET',
+		    url: server_url + 'customer/get',
+		    enctype: 'multipart/form-data',
+		    headers: authHeader,
+		    processData: false,
+		    contentType: false,
+		    data: null,
+		    success: function (response) {
+		      console.log("Customer",response);
+		      for ( i = 0; i < response.payload.length; ++i ) {
+		    	  $('#Customer').append(`<option value="${response.payload[i].id}">${response.payload[i].cname}</option>`);
+		      }
+		    },
+		    error: function (error) {
+		      console.log(error);
+		      ajaxerrormsg(error);
+		    }
+		  })
+  
+
+	/*	  $.ajax({
+		  	    type: 'GET',
+		  	    url: server_url + 'rvlocation/get',
+		  	    enctype: 'multipart/form-data',
+		  	    headers: authHeader,
+		  	    processData: false,
+		  	    contentType: false,
+		  	    data: null,
+		  	    success: function (response) {
+		  	      console.log("locations",response);
+		  	      
+				  for ( i = 0; i < response.payload.length; ++i ) {
+		  	    	  $('#Shipto').append(`<option value="${response.payload[i].id}">${response.payload[i].location}</option>`);
+		  	      }
+		  	    },
+		  	    error: function (error) {
+		  	      console.log(error);
+		  	    }
+		  	  })		  
+		  */
+		  
+  //-------------------------------------------
+  $(function () {
+    // Start counting from the thiRD row
+    var counter = 2;
+
+    $("#addMore").on("click", function (event) {
+      event.preventDefault();
+
+      var newRow = $("<tr>");
+      var cols = "";
+
+      // Table columns
+    /*  cols += '<th scrope="row">' + counter + "</th>";*/
+      cols +=
+        `<td><select name="titles" id="finishedGood${counter}" class="form-input demo finishedGood form-control "  style="width: 100%">` +
+          //<option value="">Select</option>` +
+        optionsData +
+        `</select></td>`;
+       /* cols +=
+        `<td><select name="titles" id="product${counter}" class="form-input demo product form-control"  style="width: 100%">
+          <option value="">Select</option> </select></td>`;*/
+          
+      cols += `<td style="display: none;"><input class="avlqty form-control nuz rounded-0 integer" type="hidden"  id="avlqty" disabled ></td>`;
+      
+      cols += `<td><input class="qty form-control nuz rounded-0 integer" type="text"  id="qty" ></td>`;
+      cols += `<td><input class="form-control rounded-0 rate nuz decimal" type="text" id="rate" ></td>`;
+      cols += `<td><input class="form-control rounded-0 amount" type="text " id="amount" disabled></td>`;
+     
+      cols +=
+        '<td><a href="#" class="deletBtn deleteBtn1" id="deleteRow"><img  src="/images/delete.png"  ></a></td>';
+
+      // Insert the columns inside a row
+      newRow.append(cols);
+
+      // Insert the row inside a table
+      $("#tableBody").append(newRow);
+
+   //   $('#productCategory'+counter).select2();
+	//  $('#product'+counter).select2(); 
+		$("#finishedGood"+counter).append(itemOptions);
+	
+	 
+
+      // Increase counter after each row insertion
+      counter++;
+      // Remove row when delete btn is clicked
+      $("table").on("click", "#deleteRow", function (event) {
+        $(this).closest("tr").remove();
+        counter -= 1;
+      });
+    });
+
+    //-------------
+  });
+  
+   
+ $("#backBtn").click(function (e) {
+
+   window.location.href = contextPath+"listSales";
+  
+  });
+  //-------------------------- SUBMIT BUTTON
+	$(document).on("click", "#addSalesSubmit", function (e) {
+	
+    e.preventDefault();
+	savePO("New")
+
+  });
+
+  
+/*  $(document).on("click", "#sendApprBtn", function (e) {
+
+    e.preventDefault();
+  	savePO("SendForApproval")
+
+  });*/
+  
+  
+  function savePO(purtype)
+  {
+	
+	
+	console.log("purtype="+purtype);
+	var array = [];
+
+	    var headers = [
+	      "finishedgood",
+	      "avlqty",
+	      "quantity",
+	      "rate",
+	      "amount",
+	    
+	    ];
+	    var cnt = 0;
+	    $("#purchaseProducts tr")
+	      .has("td")
+	      .each(function () {
+	        var arrayItem = {};
+	        $("td", $(this)).each(function (index, item) {
+	            if (index == "0") {
+					
+					 console.log("index0---", index);
+
+	              arrayItem[headers[index]] = $(item).find("option:selected").val();
+	            } else if (index == "1") 
+				{  
+					//aval qty
+				 }
+	           else {
+								 console.log("indexn---", index);
+
+	            arrayItem[headers[index]] = $(item).find("input").val(); //index = 0-8
+	          }
+	        });
+	        array.push(arrayItem);
+	       // console.log("array", array.push(arrayItem));
+	        cnt++;
+	      });
+
+	    //alert(JSON.stringify(array));
+	    console.log("stringify", JSON.stringify(array));
+	    console.log("stringify", array);
+	   if (NotAllowedNullVal($("#Customer"), "Customer field", "#error_block"))
+	      if (NotAllowedNullVal($("#salesDate"), "Sales Order date", "#error_block"))
+	      if (NotAllowedNullVal($("#deliveryDate"), "Expected Delivery Date", "#error_block"))
+			if(ValidateFg())
+				if(ValidateDuplicateFg())
+	           if (ValidateNotNull(".qty", "Quantity"))
+				if (ValidateNotNull(".rate", "Rate"))
+					{
+	                    var add_form_data = {
+						  soStatus :purtype,
+	                      soDate: $("#salesDate").val() !== "" ? $("#salesDate").val() : null,
+	                      customerID: $("#Customer").val() !== "" ? $("#Customer").val() : null,
+	                      subTotal: $("#subTotal").val() !== "" ? $("#subTotal").val() : null,
+	                      discounts : $("#Discount").val() !== "" ? $("#Discount").val() : null,
+	                      totalAmount: $("#Total").val() !== "" ? $("#Total").val() : null,
+	                      remarks: $("#Remark").val() !== "" ? $("#Remark").val() : null,
+						  terms: $("#Terms").val() !== "" ? $("#Remark").val() : null,
+	                      salesProductIncomingDtos: array,
+	                    };
+	                    console.log("add_form_data", add_form_data);
+	                    $.post({
+	                      url:
+	                        server_url +
+	                        `sales/addSalesAndProductData`,
+	                      contentType: "application/json",
+	                      headers: authHeader,
+	                      //  data: JSON.stringify(add_form_data),
+	                      data: JSON.stringify(add_form_data),
+	                      success: function (response) {
+	                        console.log("post customer service data", response);
+
+	                        //console.log(response);
+	                        if (response.status == "OK") {
+	                          window.location.href = contextPath+"listSales";
+								//var invID = response.payload;
+							//	 alert(invID);
+						
+	                          
+	                        }
+
+	                      },
+	                      error: function (error) {
+	                        console.log(error);
+	                        ajaxerrormsg(error);
+	                      },
+	                    });
+	                 }
+	
+	
+  }
+
+  // --------------------------
+
+
+  //-------------------------
+
+  
+  
+  
+});
+
+
+
+$(document).on("change mouseout", ".qty", function () {
+  var currentRow = $(this).closest("tr");
+  calculate(currentRow);
+});
+
+$(document).on("change mouseout", ".rate", function () {
+  var currentRow = $(this).closest("tr");
+  calculate(currentRow);
+});
+
+/*
+$(document).on("click mouseout", ".deletBtn", function () {
+    var currentRow = $(this).closest("tr");
+    calculate(currentRow);
+    //calculate($(this));
+});
+*/
+
+/*$(document).on("click", ".deletBtn", function () {
+  var currentRow = $(this).closest("tr");
+  calculate(currentRow);
+});*/
+
+$(document).on("change mouseout", "#Discount", function () {
+ var subTotal = 0;
+  var total = 0;
+  
+  subTotal=document.getElementById("subTotal").value;
+  discount=document.getElementById("Discount").value;
+  
+  var fTotal = (subTotal - parseFloat(Number(discount))).toFixed(2);
+
+ // var fTotal = subTotal - parseInt(discount);
+  
+  /*if (isNaN(fTotal)) fTotal = "";
+    {*/
+      document.getElementById("Total").value = fTotal;
+    //}
+});
+
+function calculate(currentRow) {
+  var qty = currentRow.find("td:eq(2) input").val();
+  qty = qty || 0;
+  var rate = currentRow.find("td:eq(3) input").val();
+  rate = rate || 0;
+  var amount = parseInt(qty) * parseFloat(rate);
+  
+  console.log("AMOUNT--"+amount );
+  //var total = (amount * parseFloat(tax)) / 100 + amount;
+  var total = parseFloat(amount).toFixed(2);
+    //  currentRow.find("td:eq(4) input").val(amount);//
+
+  if (isNaN(amount)) amount = "";
+  {
+    currentRow.find("td:eq(4) input").val(total);
+  }
+  
+    
+//FOR GETTING SUBTOTAL
+    lineWiseAmountTotal = 0;
+    MainSubtotal= 0;
+    $(".amount").each(function () 
+    {
+    	
+    	var lineWiseAmount = $(this).val();
+    	console.log("lineWiseAmount"+lineWiseAmount);
+    	lineWiseAmountTotal = lineWiseAmount.split(",");
+    	lineWiseAmountTotal.forEach(function (value) {
+    		MainSubtotal += Number(value);
+          });
+    	
+    	var formattedSubtotal = MainSubtotal.toFixed(2);
+    	console.log("formattedSubtotal----------------"+ formattedSubtotal);
+    	
+        if (isNaN(formattedSubtotal)) formattedSubtotal = "";
+        {
+          document.getElementById("subTotal").value = formattedSubtotal;
+        }
+    });
+    
+  var subTotal = 0;
+  var total = 0;
+  
+  subTotal=document.getElementById("subTotal").value;
+  discount=document.getElementById("Discount").value;
+  
+  console.log("discount--",discount);
+  console.log("discount-22-",parseFloat(Number(discount)));
+  
+  
+/*  
+  if(discount=="")
+	discount=0;*/
+
+   var fTotal = (subTotal - parseFloat(Number(discount))).toFixed(2);
+   
+   
+   console.log("fTotal---",fTotal);
+
+/*  
+  if (isNaN(fTotal)) 
+    {
+		
+		console.log("isNaN---");
+		*/
+      document.getElementById("Total").value = fTotal;
+ //   }
+  
+ /* $(".total").each(function () {
+    var lineWiseTotal = $(this).val();
+    subTotal = lineWiseTotal.split(",");
+    // console.log("Subtotal" + subTotal);
+    subTotal.forEach(function (value) {
+      total += Number(value);
+    });
+    var fTotal = total - parseInt(tds);
+    var finalTotal = fTotal.toFixed(2);
+    var formattedNumber = total.toFixed(2);
+    //var formattedNumber01 = total.toFixed(2);
+
+    console.log("The total in calculate function is: " + total);
+    console.log("formattedNumber: " + formattedNumber);
+
+
+    if (isNaN(finalTotal)) finalTotal = "";
+    {
+      document.getElementById("total02").value = finalTotal;
+    }
+  });*/
+
+}
+
+
+function ValidateFg()
+	{
+			$(".finishedGood").each(function() {
+				
+			if(SelectBoxNotAllowedNullVal($(this),"Finished Good","#error_block"))	
+			     {
+					
+			    	flag=true; 
+			    	console.log("iff-----");
+			     }
+				 else
+				 {
+					 flag=false;
+					 return flag;
+					 console.log("else-----");
+				 }
+			 });
+			return flag;
+	}
+
+	function ValidateDuplicateFg()
+		{
+			var seen = new Set();
+			 var duplicateFound = true;
+			 
+			$('#purchaseProducts tr').each(function () {
+			
+			  var it = $(this).find('td:eq(0) select').val();
+			var key = it;
+
+			  if (seen.has(key)) {
+				
+				console.log("dupp found "+key);
+				errorBlock("#error_block", " Duplicate row for Finished Good found ")
+				
+			    duplicateFound = false;
+			    return false; // break out of loop
+			  } else {
+			    seen.add(key);
+			  }
+			});
+			
+			return duplicateFound;
+			
+		}   
+   
+   function getAllRmItems()
+   		{
+   			$.ajax({
+   			       type: "GET",
+   			       url: server_url + `finishedGood/get`,
+   			       enctype: "application/json",
+   			       headers: authHeader,
+   			       processData: false,
+   			       contentType: false,
+   			       data: null,
+   			       success: function (response) {
+   						$(".finishedGood").empty();
+   					//	$("#editItem").empty();
+   						//$(".addItem").append('<option value="0">  Select item </option>');
+   						
+   						itemOptions='<option value="0">  Select Item </option>';
+
+   						
+   					//	$("#editItem").append('<option value="0">  Select item </option>');
+
+   			           for (i = 0; i < response.payload.length; ++i) {
+   			             
+   						//  $(".addItem").append(`<option value="${response.payload[i].itemid}">${response.payload[i].itemdesc}</option>`);
+   						   
+   						itemOptions=itemOptions+`<option value="${response.payload[i].id}">${response.payload[i].name}</option>`;
+   						
+   						//   $("#editItem").append(`<option value="${response.payload[i].itemid}">${response.payload[i].itemdesc}</option>`);
+   			           }
+   					   
+   					   $(".finishedGood").append(itemOptions);
+   					   
+   			       },
+
+   			       error: function (error) {
+   			           ajaxerrormsg(error);
+   			       },
+   			   });
+   		}   
+		
+		$(document).on("change keyup input", "input.decimal", function () {
+			(($(this).val() == "") ? $(this).val(0) : "" );
+		});		

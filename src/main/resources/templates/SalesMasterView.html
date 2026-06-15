@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html data-bs-theme="dark" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>RV Inventory | View Sales</title>
+
+<div th:replace="~{fragments/layouts/head-page-meta}"></div>
+<div th:replace="~{fragments/layouts/head-css}"></div> 
+
+<body>
+<span id="error_block"></span> 
+<span id="success_block"></span> 
+
+	<div th:replace="~{fragments/layouts/layout-vertical}"></div>  
+
+ <div class="pc-container">
+  	<div class="pc-content">
+       <!-- [ breadcrumb ] start -->
+  		<div class="page-header">
+         		<!--<div class="page-block">
+           		<div class="page-header-title">
+             			<h3 class="mb-0 font-medium">Add Customer</h3>
+           		</div>
+         		</div>-->
+       	</div>
+		<div class="grid grid-cols-12 gap-x-6">
+			   <!-- [ sample-page ] start -->
+	   		<div class="col-span-12">
+	     		<div class="card">
+	       			<div class="card-header">
+						<div class="col-span-12">
+							<h3 class="mb-0 font-medium">View Sales</h3>
+						</div>
+						<!--<div class="border-bottom-span"></div>-->
+	       			</div>
+	       			<div class="card-body">
+						<div class="col-span-12 xl:col-span-8 md:col-span-6">
+		            		<div class="card table-card">
+		              			<div class="card-body">
+					    			<div class="row mt-12 mb-12">
+						    			<div class="col-md-12 pr-0">
+	    				<div class="row">
+	    				<div class="col-md-2">
+	    					<label class="form-label">Customer<span class="red">*</span></label>	    					
+							<input type="text" id="Customer" class="form-input form-control" disabled>
+	    				</div>
+	    		
+	    				<div class="col-md-2">
+	    					<label class="form-label">Sales date<span class="red">*</span></label>
+	    					<input type="date" id="salesDate" class="form-input form-control">
+	    				</div>
+	    			<div class="col-md-2">
+	    					<label class="form-label">SO number.<span class="red">*</span></label>
+	    					<input type="text" id="soNo" class="form-input form-control" disabled>
+	    				</div>
+					<!--	<div class="col-md-2">
+	    					<label class="form-label">Shipping Location<span class="red">*</span></label>	    					
+							<input type="text" id="Shipto" class="form-input form-control" disabled>
+	    				</div>-->
+						
+						
+	    			</div>
+	    			
+	    			 <div class="box">
+                        <div class="table_containt">
+                            <div class="table table-responsive mt-3 table-container">
+                                <table id="purchaseProducts" class="display table table-border " style="width: 100%">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <!-- <th>#</th> -->
+                                            <th>Finished Good</th>
+<!--                                            <th>Product</th>
+-->											<!--<th>Avl Quantity</th>-->
+
+                                            <th>Quantity</th>
+                                            <th>Rate</th>
+                                            <th>Amount(INR)</th>
+                                             <!-- <th>Tax(%)</th>
+                                            <th>Total</th>
+                                            <th>GST</th>-->
+<!--                                            <th class="not-export-col"></th> 
+-->                                        </tr>
+                                    </thead>
+                                    <tbody id="tableBody">
+                                    	
+                                    	</tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                       <!-- <div class="details  d-flex">
+
+                            
+                            <div class="invoice_calc  container-fluid">
+                                <div class="calc_content  d-flex justify-content-end ">
+                                    <div class="inner_calc  ">
+                                        <div class="col " id="calculation">-->
+                                            <!--<div class="md-3 m-2  d-flex">
+                                                <label class="form-label calc_lable">Subtotal(INR) </label>&nbsp;
+                                                <input type="text" id="subTotal" class=" form-input form-control" disabled/>
+                                            </div>
+                                           
+                                            <div class="md-3 m-2 d-flex">
+                                                <label class="form-label calc_lable">Discount</label>&nbsp;
+                                                <input type="text" id="Discount" value="0" class="form-input form-control"  />
+                                            </div>
+                                             <div class="md-3 m-2 d-flex">
+                                                <label class="form-label calc_lable">Total</label>&nbsp;
+                                                <input type="text" id="Total" class="form-input form-control" disabled />
+                                            </div>-->
+                                            
+											
+											<div class="row ">
+											    <div class="col-xl-10 col-lg-8 col-md-6  text-end my-2">
+											        <label class="form-label font-weight-bold">Subtotal (INR)</label>
+											    </div>
+											    <div class="col-xl-2 col-lg-4 col-md-6 my-2">
+											        <input type="text" id="subTotal" class=" form-input form-control" disabled/>
+											    </div>
+											</div>
+											<div class="row ">
+											    <div class="col-xl-10 col-lg-8 col-md-6  text-end my-2">
+											        <label class="form-label font-weight-bold">Discount (INR)</label>
+											    </div>
+											    <div class="col-xl-2 col-lg-4 col-md-6 my-2">
+											        <input type="text" id="Discount" class=" form-input form-control" disabled/>
+											    </div>
+											</div>																	
+											<div class="row ">
+											    <div class="col-xl-10 col-lg-8 col-md-6  text-end my-2">
+											        <label class="form-label font-weight-bold">Total (INR)</label>
+											    </div>
+											    <div class="col-xl-2 col-lg-4 col-md-6 my-2">
+											        <input type="text" id="Total" class=" form-input form-control" disabled/>
+											    </div>
+											</div>	
+                                      
+                                        </div>
+                                    <!--</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>-->
+					
+					
+					<div class="row ">
+	    				<div class="col-md-4">
+	    					<label class="form-label">Remark</label>
+	    					<input type="text" id="Remark" class="form-input form-control" disabled>
+	    				</div>
+						<div class="col-md-4">
+	    					<label class="form-label">Terms and Conditions</label>
+	    					<input type="text" id="Terms" class="form-input form-control" disabled>
+	    				</div>
+	    				
+	    			</div>
+	    			
+	    			
+	    			<div class="row mt-4">
+	    				<div class="col-md-12">
+							<button class="btn btn-Back"  onclick="history.back()"> Back</button>	
+							<!--<button class="btn btn-Back"  id="poSendApprove"> Send For Approval</button>						
+							<button class="btn btn-Back"  id="poApproveBtn"> Approve</button>-->
+<!--	    					<button class="btn form-btn" id="backBtn"> Back</button>
+-->	    				</div>
+	    			</div>
+	    		</div>
+	    	</div>
+	    </div>
+    </div>
+		</div>
+	    			</div>
+	    		</div>
+	    	</div>
+	    </div>
+	</div>
+	</div>
+			
+	
+	
+			<script th:src="@{/js/pagejs/salesMasterView.js}"></script>
+			
+			<div th:replace="~{fragments/layouts/footer-block}"></div>
+			<div th:replace="~{fragments/layouts/footer-js}"></div>
+			   
+			
+	</body>
+	</html>
+	
+	  
+	 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--old below-->
+

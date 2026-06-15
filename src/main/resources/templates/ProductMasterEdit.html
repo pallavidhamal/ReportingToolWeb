@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>RvInventory | Product Master</title>
+
+<div th:replace="~{fragments/headerJS}"></div>  
+
+
+
+<body id="page-top">
+	<span id="error_block"></span> 
+	<span id="success_block"></span> 
+	
+ 	<div th:replace="~{fragments/defaultMenu}"></div>
+	<div th:replace="~{fragments/defaultHeader}"></div>
+	<!--	
+	<div th:replace="~{fragments/admin_navbar}"></div>
+		<tiles:insertAttribute name="menu" />
+	  	<tiles:insertAttribute name="header" />
+ --> 
+  	<div id="wrapper" class="asd" style="margin-left: 260px; -webkit-transition-duration: 0.1s;"> 
+	<div class="container-fluid" >
+	    <div class="row mt-4">
+	    	<div class="col-md-12">
+	    		<div class="white-layer mb-8">
+	    		<div class="row">
+	    				<div class="col-md-12">
+	    					<h3 class="sub-hd-master">Edit Product</h3>
+	    				</div>
+	    		</div>
+	    		
+	    		<input type="text" class="form-input form-control" id="productId" style="display:none;" >
+	    		
+
+				 		<div class="row">
+				 				
+				 				<div class="col-md-5">
+				 					<label class="form-label">Product Category<span class="red">*</span></label>
+				 					<select name="titles" id="productCategory" class="form-input  form-control productCategory" >
+				 					<option value="">Select</option>
+				 					  </select>	
+				 					
+				 				</div>
+				 				
+				 				
+				 		</div>
+				 		
+				 		<div class="row">
+				 				
+				 				<div class="col-md-5">
+				 					<label class="form-label">Product Name<span class="red">*</span></label>
+				 					<input type="text" class="form-input form-control" id="productName">
+				 				</div>
+				 				
+				 				
+				 		</div>
+				 		
+				 		<div class="row">
+				 				
+				 				<div class="col-md-5">
+				 					<label class="form-label">Product Description </label>
+				 					<input type="text" class="form-input form-control" id="produtDesc">
+				 				</div>
+				 				
+				 				
+				 		</div>
+				 		
+				 			<div class="row">
+				 			
+				 			<div class="col-md-2">
+				 					<label class="form-label">UOM<span class="red">*</span></label>
+				 					<input type="text" class="form-input form-control" id="productUom">
+				 				</div>
+				 				
+				 				<div class="col-md-2">
+				 					<label class="form-label">Selling Price<span class="red">*</span></label>
+				 					<input type="text" class="form-input form-control" id="productPrice">
+				 				</div>
+				 				
+				 				
+				 		</div>
+						
+						<div class="row">
+													
+													<div class="col-md-2">
+															<label class="form-label">HSN<span class="red">*</span></label>
+															<input type="text" class="form-input form-control" id="productHsn">
+														</div>
+														
+														<div class="col-md-2">
+															<label class="form-label">GST %<span class="red">*</span></label>
+															<input type="text" class="form-input nuz form-control decimal" id="gstPer">
+														</div>
+														
+						</div>
+				 		
+				 		<div class="row">
+				 			
+				 			<div class="col-md-3">
+				 					<label class="form-label">Safety Stock Norm<span class="red">*</span></label>
+				 					<input type="text" class="form-input form-control" id="productNorm">
+				 				</div>
+				 				
+
+				 		</div>
+	    		
+	    		<div class="row mt-4">
+	    				<div class="col-md-12">
+	    					<input type="submit" class="btn form-btn" id="editProduct" value="Submit">
+	    					<button class="btn form-btn" onclick="history.back()"> Back</button>
+	    				</div>
+	    		</div>
+						
+	    			
+	    		</div>
+	    	</div>
+	    </div>
+    </div>
+	<script th:src="@{/js/pagejs/productMasterEdit.js}"></script>
+	</div>
+			<div th:replace="~{fragments/defaultFooter}"></div> 
+	</body>
+	</html>

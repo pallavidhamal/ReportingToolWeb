@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html data-bs-theme="dark" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>RV Inventory | Vendor Master</title>
+
+
+
+<div th:replace="~{fragments/layouts/head-page-meta}"></div>
+<div th:replace="~{fragments/layouts/head-css}"></div> 
+
+<body>
+<span id="error_block"></span> 
+<span id="success_block"></span> 
+
+	<div th:replace="~{fragments/layouts/layout-vertical}"></div>  
+
+	<div class="pc-container">
+	  	<div class="pc-content">
+	       <!-- [ breadcrumb ] start -->
+	  		<div class="page-header">
+         		<!--<div class="page-block">
+           		<div class="page-header-title">
+             			<h3 class="mb-0 font-medium">Edit Customer</h3>
+           		</div>
+         		</div>-->
+	       	</div>
+			<div class="grid grid-cols-12 gap-x-6">
+				   <!-- [ sample-page ] start -->
+		   		<div class="col-span-12">
+		     		<div class="card">
+		       			<div class="card-header">
+							<div class="col-span-12">
+								<!--<a href="addCustomer" class="btn btn-sm btn-primary float-end">Add</a>-->
+								<h3 class="mb-0 font-medium">Edit Vendor</h3>
+							</div>
+							<!--<div class="border-bottom-span"></div>-->
+		       			</div>
+		       			<div class="card-body">
+							<div class="col-span-12 xl:col-span-8 md:col-span-6">
+			            		<div class="card table-card">
+			              			<div class="card-body">
+						    			<div class="row mt-4 mb-4">
+							    			<div class="col-md-6 pr-0">
+			                                    <div class="row">
+			                                        <!--<div class="col-md-2">
+			                                            <label class="form-label">Title</label>
+			                                            <select name="titles" id="editVendorTitle"
+			                                                class="form-input form-control">
+			                                                <option value="mr">Mr.</option>
+			                                                <option value="mrs">Mrs.</option>
+			                                                <option value="ms">Ms.</option>
+			                                            </select>
+			                                        </div>-->
+			                                        <div class="col-md-3 pl-0">
+			                                            <label class="form-label">First Name <span class="red">*</span></label>
+			                                            <input type="text" id="editVendorFirstName"
+			                                                class="form-input form-control">
+			                                        </div>
+			                                        <div class="col-md-3 pl-0">
+			                                            <label class="form-label">Last Name<span class="red">*</span></label>
+			                                            <input type="text" id="editVendorLastName"
+			                                                class="form-input form-control">
+			                                        </div>
+			                                        <div class="col-md-3 pl-0">
+			                                            <label class="form-label">Company Name <span class="red">*</span></label>
+			                                            <input type="text" id="editVendorCompanyName"
+			                                                class="form-input form-control">
+			                                        </div>
+			                                    </div>
+			                                </div>
+			                                <div class="col-md-6 pl-0">
+			                                    <div class="row">
+			                                        <div class="col-md-3">
+			                                            <label class="form-label">Email Id <span class="red">*</span></label>
+			                                            <input type="text" id="editVendorEmailId" class="form-input form-control">
+			                                        </div>
+			                                        <div class="col-md-3 pl-0">
+			                                            <label class="form-label">Phone Number <span class="red">*</span></label>
+			                                            <input type="text" id="editVendorPhone" class="form-input form-control">
+			                                        </div>
+			                                        <div class="col-md-3 pl-0">
+			                                            <label class="form-label">Fax</label>
+			                                            <input type="text" id="editVendorFax" class="form-input form-control">
+			                                        </div>
+			                                        <div class="col-md-3 pl-0">
+			                                            <label class="form-label">Website</label>
+			                                            <input type="text" id="editVendorWebsite" class="form-input form-control">
+			                                        </div>
+			                                    </div>
+			                                </div>
+                            			</div>
+                                   <div class="row">
+                                        <div class="col-md-2">
+                                            <label class="form-label">GST registration No.</label>
+                                            <input type="text" id="editVendorGstRegNo"
+                                                class="form-input form-control">
+                                        </div>
+                                        <div class="col-md-2 pl-0">
+                                            <label class="form-label">GSTIN</label>
+                                            <input type="text" id="editVendorGstIN" class="form-input form-control">
+                                        </div>
+                                        <div class="col-md-2 pl-0">
+                                            <label class="form-label">Tax registration No.</label>
+                                            <input type="text" id="editVendorTaxRegNo"
+                                                class="form-input form-control">
+                                        </div>
+                                        <div class="col-md-2 pl-0">
+                                            <label class="form-label">CST registration No.</label>
+                                            <input type="text" id="editVendorCstRegNo"
+                                                class="form-input form-control">
+                                        </div>
+                                        <div class="col-md-2 pl-0">
+                                            <label class="form-label">Pan No.</label>
+                                            <input type="text" id="editVendorPanNo" class="form-input form-control">
+                                        </div>
+                                    </div>
+									<div class="row">
+                                        <!--<div class="col-md-2 mt-2">
+                                            <input type="checkbox" class="same-input" id="Addcheckbox"> <span class="same-txt">Same as
+                                                Billing Address</span>
+                                        </div>-->
+                                        <div class="col-md-2 mt-2 pl-0">
+                                            <label class="form-label">City</label>
+                                            <input type="text" id="editVendorBillCity"
+                                                class="form-input form-control">
+                                        </div>
+                                        <div class="col-md-2 mt-2 pl-0">
+                                            <label class="form-label">State</label>
+                                            <input type="text" id="editVendorBillState"
+                                                class="form-input form-control">
+                                        </div>
+                                        <div class="col-md-2 mt-2 pl-0">
+                                            <label class="form-label">Country</label>
+                                            <input type="text" id="editVendorBillCountry"
+                                                class="form-input form-control">
+                                        </div>
+                                        <div class="col-md-2 mt-2 pl-0">
+                                            <label class="form-label">Pincode</label>
+                                            <input type="text" id="editVendorBillPin"
+                                                class="form-input form-control">
+                                        </div>
+                                        <div class="col-md-2 mt-2 pl-0">
+                                            <label class="form-label">Full Address</label>
+                                            <textarea type="text" id="editVendorBillAdd"
+                                                class="form-input form-control"></textarea>
+                                        </div>
+                                    </div>
+                            	</div>
+	                            <div class="row mt-4">
+	                                <div class="col-md-12">
+	                                    <button type="button" id="editVendorSubmit" class="btn btn-Submit">Submit</button>
+	                                    <button class="btn btn-Back" onclick="history.back()"> Back</button>
+	                                </div>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>
+		        </div>
+			</div>		
+		</div>
+	</div>		
+</div>
+<div th:replace="~{fragments/layouts/footer-block}"></div>
+<div th:replace="~{fragments/layouts/footer-js}"></div>
+<script th:src="@{/js/pagejs/vendorMasterEdit.js}"></script>
+</body>
+</html>
+        

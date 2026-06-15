@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html data-bs-theme="dark" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>RV Inventory | Customer Master</title>
+
+
+
+<div th:replace="~{fragments/layouts/head-page-meta}"></div>
+<div th:replace="~{fragments/layouts/head-css}"></div> 
+
+<body>
+<span id="error_block"></span> 
+<span id="success_block"></span> 
+
+	<div th:replace="~{fragments/layouts/layout-vertical}"></div>  
+
+	<div class="pc-container">
+	  	<div class="pc-content">
+	       <!-- [ breadcrumb ] start -->
+	  		<div class="page-header">
+         		<!--<div class="page-block">
+           		<div class="page-header-title">
+             			<h3 class="mb-0 font-medium">Edit Finished Good</h3>
+           		</div>
+         		</div>-->
+	       	</div>
+			<div class="grid grid-cols-12 gap-x-6">
+				   <!-- [ sample-page ] start -->
+		   		<div class="col-span-12">
+		     		<div class="card">
+		       			<div class="card-header">
+							<div class="col-span-12">
+								<!--<a href="addCustomer" class="btn btn-sm btn-primary float-end">Add</a>-->
+								<h3 class="mb-0 font-medium">Edit Finished Good</h3>
+							</div>
+							<!--<div class="border-bottom-span"></div>-->
+		       			</div>
+		       			<div class="card-body">
+							<div class="col-span-12 xl:col-span-8 md:col-span-6">
+			            		<div class="card table-card">
+			              			<div class="card-body">
+						    			<div class="row mt-4 mb-4">
+							    			<div class="col-md-6 pr-0">
+												<div class="row">
+								    				<div class="col-md-2">
+								    					<label class="form-label">Finished Good Name<span class="red">*</span></label>	    					
+								    					<input type="text" id="editName" class="form-input form-control">
+								    				</div>
+								    		
+								    				<div class="col-md-2">
+								    					<label class="form-label">Finished Good Price<span class="red">*</span></label>
+								    					<input type="text" id="editPrice" class="form-input form-control integer">
+								    				</div>
+													
+													<div class="col-md-4">
+									    					<label class="form-label">Remark</label>
+									    					<input type="text" id="editRemark" class="form-input form-control">
+													 </div>
+												</div>
+												<div class="box">
+								                       <div class="table_containt">
+								                           <div class="table table-responsive mt-3 table-container">
+								                               <table id="purchaseProducts" class="display table table-border " style="width: 100%">
+								                                   <thead class="thead-light">
+								                                       <tr>
+								                                           <!-- <th>#</th> -->
+								                                           <th>Rm Product </th>
+								                                           <th>Quantity(composition)</th>
+								                                           <th class="not-export-col"></th> 
+								                                       </tr>
+								                                   </thead>
+								                                   <tbody id="fgRmBody">
+								                              <!--     	<tr class="table-row">
+								                                   	 	 <th scrope="row">1</th>  
+								                                   		<td style="width: 200px"><select name="titles" id="selRawMaterial" class="form-input selRawMaterial form-control"  style="width: 100%">
+								                                   		<option value="">Select</option>
+								    									 </select>	</td>    											  
+								                                   		<td><input type="text" id="qty"  class="form-input nuz qty form-control integer"></td>
+								    									<td><a  id="addMore" ><img  src="static/images/plus2.png"  ></a>
+																			<img th:src="@{/images/plus2.png}"  /></a>
+																		</td>                                       
+								    									<td> <img  src="static/images/logo2.png" height= "32px" ></td> 
+								                                   	</tr>-->
+								                                   </tbody>
+								                               </table>
+								                           </div>
+								                       </div>
+								          			 </div>
+										    		<div class="row mt-4">
+									    				<div class="col-md-12">
+															<button type="button" id="editFinishedGoodSubmit" class="btn btn-Submit">Submit</button>
+									    					<button class="btn btn-Back"  onclick="history.back()"> Back</button>
+									    				</div>
+										    		</div>
+												</div>
+						                    </div>
+						                </div>
+					        		</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+<div th:replace="~{fragments/layouts/footer-block}"></div>
+<div th:replace="~{fragments/layouts/footer-js}"></div>
+<script th:src="@{/js/pagejs/fgMasterEdit.js}"></script>
+</body>
+</html>

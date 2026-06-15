@@ -1,0 +1,166 @@
+<!-- scrptList.html -->
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"> -->
+<!-- <head th:fragment="scripts"> -->
+
+	
+	<link rel="icon" type="image/x-icon" th:href="@{static/images/logo.png}">
+	    
+
+	
+	<link th:href="@{/bootstrap-5.3.3/css/bootstrap.min.css}" rel="stylesheet"/>
+
+	<link th:href="@{/css/semantic.css}" type="text/css" rel="stylesheet">
+<!--	<link th:href="@{/css/jquery.dataTables.css}" type="text/css" rel="stylesheet">-->
+	<link th:href="@{/css/daterangepicker.css}" type="text/css" rel="stylesheet">
+<!--	<link th:href="@{/css/chosen.css}" type="text/css" rel="stylesheet">  -->
+	<link rel="stylesheet" th:href="@{https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css}" />
+	
+	<link th:href="@{/vendor/dataTables/css/buttons.bootstrap5.css}" type="text/css" rel="stylesheet">
+	<link th:href="@{/vendor/dataTables/css/dataTables.bootstrap5.css}" type="text/css" rel="stylesheet">  
+	
+	<!--  Custom CSS -->
+    <link th:href="@{/css/style.css}" rel="stylesheet"/>
+		
+		<style>
+		 .marginlefting {
+		   margin-left: 60px !important;
+		 }
+		 
+		 .displaynone {
+		   display: none !important;
+		 }
+		 
+		 .displayblock {
+		   display: block !important;
+		 }
+		 
+		 .sidebar .item i {
+		   font-size: 24px;
+		 }
+		 
+		 .logo {
+		   padding: 10px !important;
+		   width: 100% !important;
+		 }
+		 
+		 .logo img {
+		   width: 100% !important;
+		 }
+		 
+		 .title.item {
+		   padding: .92857143em 1.14285714em !important;
+		 }
+		 
+		 .dropdown .menu .header {
+		   padding-top: 3.9px!important;
+		   padding-bottom: 3.9px!important;
+		 }
+		</style>
+
+		<script th:src="@{/js/jquery.min.js}"></script> 
+	<script th:src="@{/bootstrap-5.3.3/js/bootstrap.bundle.min.js}"></script> 
+
+	<script th:src="@{/js/moment.min.js}"></script> 
+	<script th:src="@{/js/jquery.easing.min.js}"></script> 
+
+<!--	<script th:src="@{/js/jquery.dataTables.min.js}"></script> 
+	<script th:src="@{/js/dataTables.buttons.min.js}"></script> -->
+<!--	<script th:src="@{/vendor/dataTables/js/dataTables.bootstrap5.js}"></script> 
+	<script th:src="@{/vendor/dataTables/js/dataTables.buttons.js}"></script>-->
+	
+	
+	
+	
+	<script th:src="@{/vendor/dataTables/js/dataTables.js}"></script> 
+	<script th:src="@{/vendor/dataTables/js/dataTables.bootstrap5.js}"></script> 
+	<script th:src="@{/vendor/dataTables/js/dataTables.buttons.js}"></script> 
+	<script th:src="@{/vendor/dataTables/js/buttons.bootstrap5.js}"></script> 
+	<script th:src="@{/vendor/dataTables/js/jszip.min.js}"></script> 
+	<script th:src="@{/vendor/dataTables/js/pdfmake.min.js}"></script> 
+	<script th:src="@{/vendor/dataTables/js/vfs_fonts.js}"></script> 
+	<script th:src="@{/vendor/dataTables/js/buttons.html5.min.js}"></script> 
+	<script th:src="@{/vendor/dataTables/js/buttons.print.min.js}"></script> 
+	<script th:src="@{/vendor/dataTables/js/buttons.colVis.min.js}"></script> 
+	
+	
+	<script th:src="@{/js/bootstrap-datetimepicker.min.js}"></script>
+	<script th:src="@{/js/daterangepicker.min.js}"></script>
+
+<!-- 	<script th:src="@{/js/chosen.jquery.min.js}"></script>
+-->	
+	<script th:src="@{/js/_helpers/api-url.js}"></script>
+	<script th:src="@{/js/_helpers/msgBlock.js}"></script>
+	<script th:src="@{/js/_helpers/auth-header.js}"></script>
+	<script th:src="@{/js/_helpers/url-parameter.js}"></script>
+
+	<!-- <script  src="static/js/dataTables.buttons.js"></script>  
+	<script  th:src="@{/js/datatable.htmlbutton.js}"></script> 
+	<script  th:src="@{/js/datatable.jszip.js}"></script> -->
+	<script  th:src="@{/js/_service/validatePage.js}"></script>
+
+	<script type="text/javascript" th:src="@{/js/pagejs/common_Rep.js}"></script>
+
+	  <script  th:src="@{https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js}"></script>
+	  <script th:src="@{/js/sweet-alert.js}"></script> -->
+	
+ 
+ <script type="text/javascript">
+ 	var authHeader = authHeader();
+// 	var contextPath='<%=request.getContextPath()%>';
+
+ 	//console.log("authHeader value", authHeader);
+ </script>
+ 
+ 
+ <style>
+  .marginlefting {
+    margin-left: 60px !important;
+  }
+  
+  .displaynone {
+    display: none !important;
+  }
+  
+  .displayblock {
+    display: block !important;
+  }
+  
+  .sidebar .item i {
+    font-size: 24px;
+  }
+  
+  .logo {
+    padding: 10px !important;
+    width: 100% !important;
+  }
+  
+  .logo img {
+    width: 100% !important;
+  }
+  
+  .title.item {
+    padding: .92857143em 1.14285714em !important;
+  }
+  
+  .dropdown .menu .header {
+    padding-top: 3.9px!important;
+    padding-bottom: 3.9px!important;
+  }
+ </style>
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 

@@ -1,0 +1,400 @@
+   <!DOCTYPE html>
+   <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org">
+   <head>
+   <meta charset="ISO-8859-1">
+   <title>InvoicingApp | Customer Master</title>
+
+
+   <div th:replace="~{fragments/headerJS}"></div>  
+   <style>
+   #pdfViewer 
+   {
+       width: 100%;
+       height: 600px;
+       border: 1px solid #000;
+       margin-bottom: 20px;
+   }
+
+   </style>
+
+
+   <body id="page-top">
+   	<span id="error_block"></span> 
+   	<span id="success_block"></span> 
+   	
+    	<div th:replace="~{fragments/defaultMenu}"></div>
+   	<div th:replace="~{fragments/defaultHeader}"></div>
+   	<!--	
+   	<div th:replace="~{fragments/admin_navbar}"></div>
+   		<tiles:insertAttribute name="menu" />
+   	  	<tiles:insertAttribute name="header" />
+    --> 
+     	<div id="wrapper" class="asd" style="margin-left: 260px; -webkit-transition-duration: 0.1s;">     
+    
+
+	<div class="container-fluid">
+	    <div class="row mt-4">
+	    	<div class="col-md-12">
+		    	<div class="white-layer mb-8">
+	    			<h3 class="sub-hd-master">Billing </h3>
+					<div class="row">
+						<!--<div class="col-md-3">
+							<label class="form-label">Bill Number</label>
+							<input type="text" id="billNo" class="form-input form-control">
+						</div>	-->
+						<div class="col-md-3">
+							<label class="form-label">Bill Date</label>
+							<input type="date" id="datePicker" class="form-input form-control">
+						</div>
+						<div class="col-md-3">
+							<label class="form-label">Bill Type</label>
+							<select name="titles" id="billtype" class="form-input  form-control " >
+		    					<option value="BILL">Bill</option>
+								<option value="CHALLAN ">Challan </option>
+		    					  </select>
+														  
+						</div>
+	    			<div class="row">
+	    				<div class="col-md-3">
+	    					<label class="form-label">Customer<span class="red">*</span></label>	
+	    						<input type="text" id="customer" class="form-input form-control">
+	    					<!--<select name="titles" id="customer" class="form-input  form-control" >
+	    					<option value="">Select</option>
+	    					  </select>	-->
+	    				</div>
+	    				<!-- <div class="col-md-3">
+	    					<label class="form-label">First name <span class="red">*</span></label>
+	    					<input type="text" id="vendorFirstName" class="form-input form-control">
+	    				</div> -->
+	    				<div class="col-md-3">
+	    					<label class="form-label">Customer Email</label>
+	    					<input type="text" id="customerEmail" class="form-input form-control">
+	    				</div>
+	    				<div class="col-md-3">
+	    					<label class="form-label">Customer Contact</label>
+	    					<input type="text" id="custContact" class="form-input form-control">
+	    				</div>
+    				</div>
+					<div class="row">
+	    				<div class="col-md-4">
+	    					<label class="form-label">Billing Address</label>
+	    					<textarea type="text" id="billingAdd" class="form-input form-control"></textarea>
+	    				</div>
+	    				
+	    			</div>
+	    			<!--<div class="row mt-4">
+	    				<div class="col-md-2">
+	    					<label class="form-label">Shipping to</label>
+	    					<textarea type="text" id="shippingTo" class="form-input form-control"></textarea>
+	    				</div>
+	    				<div class="col-md-2">
+	    					<label class="form-label">Ship via</label>
+	    					<input type="text" id="shipVia" class="form-input form-control">
+	    				</div>
+	    				<div class="col-md-2">
+	    					<label class="form-label">Shipping date</label>
+	    					<input type="date" id="shippingDate" class="form-input form-control">
+	    				</div>
+
+	    			</div>-->
+	    			
+	    			<div class="row mt-4">
+	    				<!-- <div class="col-md-3">
+	    					<label class="form-label">Invoice no.</label>
+	    					<input type="text" id="invoiceNo" class="form-input form-control">
+	    				</div> -->
+	    				<!--<div class="col-md-2">
+	    					<label class="form-label">Tracking no.</label>
+	    					<input type="text"id="trackingNo" class="form-input form-control">
+	    				</div>
+	    				
+	    				<div class="col-md-2">
+	    					<label class="form-label">Invoice Date</label>
+	    					<input type="date" id="invoiceDate" class="form-input form-control" >
+	    				</div>-->
+	    				
+	    			</div>
+	    			<!-- <div class="row">
+	    				<div class="col-md-3">
+	    					<label class="form-label">Place of supply</label>	    					
+	    					<select name="titles" id="placeOfSupply" class="form-input form-control" >
+ 	    					   <option value="mr"></option>
+ 	    					   <option value="mrs">Place of supply</option>
+ 	    					   <option value="ms">Place of supply</option>
+	    					  </select>	
+	    				</div>
+	    			</div>
+	    			<div class="row">
+	    				<div class="col-md-3">
+	    					<label class="form-label">Amounts are</label>	    					
+	    					<select name="titles" id="amountsAre" class="form-input form-control" >
+ 	    					   <option value="mr"></option>
+ 	    					   <option value="mrs">amountsAre</option>
+ 	    					   <option value="ms">amountsAre</option>
+	    					  </select>	
+	    				</div>
+	    			</div> -->
+	    			 <div class="box">
+                        <div class="table_containt">
+                            <div class="table table-responsive mt-3 table-container">
+                                <table id="invoiceCreator" class="display table table-border " style="width: 100%">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <!-- <th>#</th> -->
+                                            <th style="width: 200px" >Product Category</th>
+                                            <th style="width: 200px" >Product</th>
+											<th>Buy Price</th>
+                                            <th>Available Qty</th>
+                                            <th>Price(Master)</th>
+                                            <th>Price</th>
+											<th>Discount type</th>
+											<th>Discount %</th>
+                                            <th>Discount</th>
+                                            <th>Amount</th>
+                                            <th>Quantity</th>
+                                            <th>Total</th>
+                                           <!-- <th>GST</th>  -->
+                                            <th class="not-export-col"></th> 
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tableBody">
+                                    	<tr class="table-row">
+                                    	<!-- 	 <th scrope="row">1</th>  -->
+                                    		<td><select name="titles" id="productCategory0" class="productCategory form-input form-control" style="width: 100%" ></select>	</td>
+                                    		<td><select name="titles" id="product0" class="form-input product form-control" style="width: 100%"></select></td>
+											<td><input type="text" id="buyprice0" class="form-input form-control" disabled></td>
+                                    		<td><input type="text" id="availableQ0" class="form-input sku form-control" disabled></td>
+                                    		<td><input type="text" id="mstprice0" class="form-input form-control" disabled></td>
+                                    		
+                                    		<td><input type="text" id="rate0"  class="form-input nuz form-control rate decimal" ></td>
+											<td><select name="titles" id="disocunttype" class="form-input disocunttype form-control "  >
+												<option value="VAL">Value </option><option value="PER">Percentage</option>
+											</select></td>
+											<td><input type="text" id="disocuntpr"  class="form-input nuz form-control disocuntpr decimal" disabled></td>
+                                    		<td><input type="text" id="disocunt0"  class="form-input nuz form-control disocunt decimal"></td>
+                                    		<td><input type="text" id="amount0" class="form-input form-control rate amount" disabled></td>
+                                    		<td><input type="text" id="qty0"  class="form-input nuz form-control qty integer">	</td>
+	    									<td><input type="text" id="totalamount0" class="form-input form-control rate rtotal" disabled></td>
+	    									
+	    									
+	    									<!--<td><input type="text" id="taxAmt" class="form-input form-control taxAmt" disabled></td>-->
+	    									<td><a  id="addMore" ><img  th:src="@{/images/plus2.png}"  ></a></td>                                       
+	    									 <!-- <td> <img  src="static/images/logo2.png" height= "32px" ></td> -->
+                                    	</tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="details  d-flex">
+
+                            
+                            <div class="invoice_calc  container-fluid">
+                                <div class="calc_content  d-flex justify-content-end ">
+                                    <div class="inner_calc  ">
+                                        <div class="col " id="calculation">
+                                            <div class="md-3 m-2  d-flex">
+                                                <label class="form-label calc_lable">Subtotal(INR) </label>&nbsp;
+                                                <input type="text" id="subTotal" class=" form-input form-control" disabled/>
+                                            </div>
+                                           
+                                            <div class="md-3 m-2 d-flex">
+                                                <label class="form-label calc_lable">GST%</label>&nbsp;
+                                                <input type="text" id="gstp" value="0" class="form-input nuz form-control decimal"  />
+                                            </div>
+                                             <div class="md-3 m-2 d-flex">
+                                                <label class="form-label calc_lable">GST Amount</label>&nbsp;
+                                                <input type="text" id="gstv" value="0" class="form-input form-control decimal" disabled />
+                                            </div>
+                                             <div class="md-3 m-2 d-flex">
+                                                <label class="form-label calc_lable">Total</label>&nbsp;
+                                                <input type="text" id="finaltotal" class="form-input form-control" disabled />
+                                            </div>
+                                            
+                                            
+                                            <!-- <div class="md-3 m-2 d-flex">
+                                                <label class="form-label calc_lable">Balance</label>&nbsp;
+                                                <input type="text" id="bal" class="form-input form-control" />
+                                            </div> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+					
+					
+					<div class="row ">
+	    				<div class="col-md-6">
+	    					<label class="form-label">Message on Bill</label>
+	    					<input type="text" id="invoiceMsg" class="form-input form-control">
+	    				</div>
+	    				<!--<div class="col-md-4">
+	    					<label class="form-label">Message on Statement</label>
+	    					<input type="text" id="statementMsg" class="form-input form-control">
+	    				</div>-->
+						<div class="col-md-6">
+	    					<label class="form-label">Terms</label>
+	    					<input type="text" id="terms" class="form-input form-control">
+	    				</div>
+	    			</div>
+	    			
+	    			
+	    			<div class="row mt-4">
+	    				<div class="col-md-12">
+	    					<input type="submit" id="submitBtn" class="btn form-btn"  value="Submit">
+							<input type="submit" id="submitBtn1" class="btn form-btn"  value="Submit">
+	    						<button class="btn form-btn" onclick="history.back()"> Back</button>
+								
+	    				</div>
+	    			</div>
+	    		</div>
+	    	</div>
+	    </div>
+    </div>
+    
+		<div class="modal fade" id="previewModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+	  <div class="modal-dialog modal-dialog-centered cust-modal-big" role="document">
+	    <div class="modal-content">
+	      <div class="modal-header">
+	        <h5 class="modal-title" id="exampleModalLongTitle">Send email</h5>
+	    <!--     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+	          <span aria-hidden="true">&times;</span>
+	        </button> -->
+	      </div>
+	      <div class="modal-body">
+	        <div class="row">
+                <div class="col-md-6">
+                	<div class="col-md-12">
+                    	<label class="form-label">From</label>
+			    		<select class="form-input form-control" id="from">
+			    			<option value="admin@galoresavvytechserv.com">admin@galoresavvytechserv.com</option>
+			    		</select>
+			    	</div>
+			    	<div class="col-md-12 mt-3">
+                    	<label class="form-label">To</label>
+			    		<input type="text" class="form-input form-control" id="to">
+			    	</div>
+			    	<div class="col-md-12 mt-3">
+                    	<label class="form-label">Cc</label>
+			    		<input type="text" class="form-input form-control" id="cc" >
+			    	</div>
+			    	<div class="col-md-12 mt-3">
+                    	<label class="form-label">Bcc</label>
+			    		<input type="text" class="form-input form-control" id="bcc">
+			    	</div>
+			    	<div class="col-md-12 mt-3">
+                    	<label class="form-label">Subject</label>
+			    		<input type="text" class="form-input form-control" id="subject">
+			    	</div>
+			    	<div class="col-md-12 mt-3">
+                    	<label class="form-label">Body</label>
+			    		<textarea class="form-input form-control" id="body"></textarea>
+			    	</div>
+                </div>
+                <div class="col-md-6">
+                	<div class="col-md-12">
+                    	<label class="form-label">From</label>
+			    		<span class="preview-val from2" id="from2" >S Cube Technologies (info@galoresavvytechserv.com)</span>
+			    	</div>
+			    	<div class="col-md-12">
+                    	<label class="form-label">To</label>
+			    		<span class="preview-val" id="to2">hrishikesh@gmail.com</span>
+			    	</div>
+			    	<div class="col-md-12">
+			    		<span class="line"></span>
+			    	</div>
+			    	<div class="col-md-12">
+                    	<h3 class="preview-label">Invoice <span id="invoice2"></span  > from <span id="from3"> S Cube Technologies Pvt. Ltd.</span></h3>
+			    	<div class="col-md-12">
+			    		<div id="preview-scroll">
+                    		<p class="invoice-label">Invoice No.<span id="invoiceN" >****</span></p>
+                    		<img src="static/images/galoresavvyLogo_small.png" alt="logo" class="preview-logo">
+                    		<h3 class="preview-company">Galoresavvy</h3>
+                    		<div class="grey-bg">
+                    			<p class="due-txt">Due <span id="due"></span></p>
+                    			<p class="preview-amt-txt" id="inr"></p>
+                    			<a class="form-btn-preview">Review & Pay</a>
+                    		</div>
+                    	</div>
+			    	</div>
+                </div>
+            </div>
+	      </div>
+	      </div>
+	      <div class="modal-footer">
+	        <button type="button" class="btn btn-danger" id="close" data-dismiss="modal">Cancel</button>
+	        <button type="button" class="btn form-btn" id="save">Save & Send </button>
+			
+	      </div>
+	    </div>
+	  </div>
+	</div>
+	
+	
+	<!-- Modal -->
+	<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+	  <div class="modal-dialog modal-xl">
+	    <div class="modal-content">
+	      <div class="modal-header">
+	        <h1 class="modal-title fs-5" id="staticBackdropLabel">Invoice</h1>
+	        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+	      </div>
+	      <div class="modal-body">
+	        <iframe id="pdfViewer"></iframe>
+	      </div>
+	      <div class="modal-footer">
+	        <button class="btn form-btn" onclick="history.back()"> Back</button>
+	      </div>
+	    </div>
+	  </div>
+	</div>
+	
+	  
+	  <!-- DELETE MODAL sample  -->
+	   </div>
+	   
+	   
+	   
+	   
+	   		<div th:replace="~{fragments/defaultFooter}"></div> 
+			<script  th:src="@{/js/pagejs/billingAdd.js}"></script>
+	   </body>
+	   </html>
+  
+	
+	<script type="text/javascript">
+
+		var loc = 2;
+		for(var i=1; i<=3; i++){
+		    if(i==loc){
+		        $('#menu'+i).addClass('active');
+		    }else{
+		        $('#menu'+i).removeClass('active');
+		    }
+	    }
+//		document.getElementById('invoiceDate').valueAsDate = new Date();
+  //tax calculation static
+		/* calculation();
+        $("#qty, #rate,#tax").on("keydown keyup change", function () {
+          calculation();
+        });
+
+        function calculation() {
+          var qty1 = document.getElementById("qty").value;
+          var rate1 =document.getElementById("rate").value;
+          //var tax1 =document.getElementById("tax").value;
+			  var dropdown = document.getElementById("tax");
+ 	      var taxRate = dropdown.options[dropdown.selectedIndex].textContent;
+
+          var result = parseInt(qty1) * parseInt(rate1);
+          var result1 = (result * parseFloat(taxRate)) / 100 + result;
+          if (!isNaN(result)) {
+            document.getElementById("amount").value= result;
+            document.getElementById("total").value = result1;
+          }
+        }
+ */
+        
+	</script>
+    
+         

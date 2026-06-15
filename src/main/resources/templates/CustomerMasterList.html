@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html data-bs-theme="dark" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>RV Inventory | Customer Master</title>
+
+<div th:replace="~{fragments/layouts/head-page-meta}"></div>
+<div th:replace="~{fragments/layouts/head-css}"></div> 
+
+<body>
+<span id="error_block"></span> 
+<span id="success_block"></span> 
+
+	<div th:replace="~{fragments/layouts/layout-vertical}"></div>  
+<!--	
+<div th:replace="~{fragments/admin_navbar}"></div>
+	<tiles:insertAttribute name="menu" />
+  	<tiles:insertAttribute name="header" />
+ --> 
+ <div class="pc-container">
+ 	<div class="pc-content">
+      <!-- [ breadcrumb ] start -->
+ 		<!--<div class="page-header">
+        		<div class="page-block">
+          		<div class="page-header-title">
+            			<h3 class="mb-0 font-medium">Customer Master</h3>
+          		</div>
+        		</div>
+      	</div>-->
+		<div class="grid grid-cols-12 gap-x-6">
+	   <!-- [ sample-page ] start -->
+	   		<div class="col-span-12">
+	     		<div class="card">
+	       			<div class="card-header">
+						<!--<div class="col-span-12">
+							<div class="col-span-6">
+								<h3 class="mb-0 font-medium">Customer Master</h3>
+							</div>
+							<div class="col-span-6">
+								<a href="addCustomer" class="btn btn-sm btn-primary float-end">Add</a>
+							</div>
+						</div>-->
+						<div class="row">
+						    <div class="col">
+						      <h3 class="mb-0 font-medium">Customer </h3>
+						    </div>
+						    <div class="col">
+						      <a href="addCustomer" class="btn btn-sm btn-primary float-end">Add</a>
+						    </div>
+						  </div>
+	       			</div>
+	       			<div class="card-body">
+						<div class="col-span-12 xl:col-span-8 md:col-span-6">
+		            		<div class="card table-card">
+		              			<div class="card-body">
+	    							<div class="table-responsive">
+										<table id="customerMaster" class="table table-striped table-bordered" style="width:100%">
+										    <thead>
+										        <tr>
+													<th>Company Name</th>
+										            <th>Customer Name</th>
+													 <th>Company Location</th>
+										            <th>GST Registration Type</th>
+										            <th>GSTIN</th>
+										            <th>Phone</th>
+										            <th class="not-export-col">Action</th>
+										        </tr>
+										    </thead>
+										    <tbody>
+										    </tbody>
+										</table>
+									</div>
+				    			</div>
+				    		</div>
+				    	</div>
+			    	</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div> 
+<script  th:src="@{/js/pagejs/customerMasterList.js}"></script>
+<div th:replace="~{fragments/layouts/footer-block}"></div>
+<div th:replace="~{fragments/layouts/footer-js}"></div>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+	
+	.btn-toggle {
+	  padding: .25rem .5rem;
+	  font-weight: 600;
+	  color: #fff !important;
+	  background-color: transparent;
+	}
+	.btn-toggle:hover,
+	.btn-toggle:focus {
+	  color: rgba(#fff , .85);
+	  background-color: #d6dee51c;
+	}
+
+	.btn-toggle::before {
+	  width: 1.25em;
+	  line-height: 0;
+	  content: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='rgba%28255,255,255,.5%29' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M5 14l6-6-6-6'/%3e%3c/svg%3e");
+	  transition: transform .35s ease;
+	  transform-origin: .5em 50%;
+	}
+
+	.btn-toggle[aria-expanded="true"] {
+	  color: rgba(#fff , .85);
+	}
+	.btn-toggle[aria-expanded="true"]::before {
+	  transform: rotate(90deg);
+	}
+
+	.btn-toggle-nav a {
+	  padding: .1875rem .5rem;
+	  margin-top: .125rem;
+	  margin-left: 1.25rem;
+	}
+	.btn-toggle-nav a:hover,
+	.btn-toggle-nav a:focus {
+	  background-color: #d6dee51c;
+	}
+	
+	
+	</style>
+
+</head>
+<body>
+
+		
+	
+	
+ <div class="ui sidebar vertical left menu overlay visible" style="-webkit-transition-duration: 0.1s; overflow: visible !important;">
+	  <div class="item logo">
+	    <!--<img th:src="@{/images/laxmi_logo2.png}" />--><!--<img src="static/images/logo2.png" style="display: none" />-->
+	    
+<!--	    <img th:src="@{/images/invlogo1.png}"  />
+-->		
+		
+		<span style="color: white; text-align: center;"><h1>RV Inventory</h1></span>
+	  </div>
+	  
+	  
+	  <ul class="list-unstyled ps-0">
+		<!--	<li class="ui accordion">
+			<button class="btn btn-toggle d-inline-flex align-items-center rounded border-0 collapsed"  data-bs-toggle="collapse" data-bs-target="#masters-collapse" aria-expanded="false">
+			      Masters
+			  </button>
+			<div class="collapse" id="masters-collapse">
+			      <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
+					<li><a class="item menu-sub" href="customerMaster">Customer Master</a></li>
+				    <li><a class="item menu-sub" href="vendorMaster">Vendor Master</a></li>	      
+				    <li><a class="item menu-sub" href="productCategoryMaster">Product Category Master</a></li>
+				    <li><a class="item menu-sub" href="productMaster">Product Master</a></li>
+			        <li><a class="item menu-sub" href="productRevMaster">Product Revisions</a></li>
+			      </ul>
+			    </div>
+			</li>
+			-->
+			<li class="bd-links-group py-2" id="menuDash"> 
+						  <strong class="btn btn-toggle d-inline-flex align-items-center rounded border-0"> <a class="title menu-sub" href="index">Dashboard  </a></strong>
+					  </li>	 
+			<li class="bd-links-group py-2" id="menuMasters">
+		        <strong class="btn btn-toggle d-inline-flex align-items-center rounded border-0">  Masters </strong>
+		        <ul class="list-unstyled fw-normal pb-2 small">
+					<li><a class="item menu-sub" href="userMaster">User Master</a></li>
+					<li><a class="item menu-sub" href="customerMaster">Customer Master</a></li>
+				    <li><a class="item menu-sub" href="vendorMaster">Vendor Master</a></li>	      
+				    <!--<li><a class="item menu-sub" href="productCategoryMaster">Product Category Master</a></li>
+				    <li><a class="item menu-sub" href="productMaster">Product Master</a></li>-->
+					
+					<li><a class="item menu-sub" href="rmMaster">Raw Material Master</a></li>
+					<li><a class="item menu-sub" href="fgMaster">Finished Good Master</a></li>
+					
+<!--			        <li><a class="item menu-sub" href="productRevMaster">Product Revisions</a></li>
+-->		        </ul>
+		      </li>
+			  
+			  <li class="bd-links-group py-2" id="menuPurchaseOrder"> 
+			  		<strong class="btn btn-toggle d-inline-flex align-items-center rounded border-0"> <a class="title menu-sub" href="listPurchase">Purchase Order  </a></strong>
+			  </li>	
+			  
+			  
+			  <li class="bd-links-group py-2" id="menuPurchase"> 
+				  <strong class="btn btn-toggle d-inline-flex align-items-center rounded border-0"> <a class="title menu-sub" href="listMaterial">Material IN  </a></strong>
+			  </li>	  
+			  
+			  <li class="bd-links-group py-2" id="menuSalesOrder"> 
+			  		  		<strong class="btn btn-toggle d-inline-flex align-items-center rounded border-0"> <a class="title menu-sub" href="listSales">Sales Order  </a></strong>
+			  		  </li>	
+			  
+			  <li class="bd-links-group py-2" id="menuBilling">
+					<strong class="btn btn-toggle d-inline-flex align-items-center rounded border-0"><a class="title menu-sub" href="listBilling">Sales/Billing </a></strong>
+			  </li>
+			  
+			  <li class="bd-links-group py-2" id="menuReports">
+			      <strong class="btn btn-toggle d-inline-flex align-items-center rounded border-0"> Reports </strong>
+			      <ul class="list-unstyled fw-normal pb-2 small">
+					<li><a class="item menu-sub" href="inventoryReport">Current Inventory</a> </li>   
+<!--			  		<li><a class="item menu-sub" href="salesReport">Report For Tally</a></li>  
+-->					<!--<li><a class="item menu-sub" href="purchaseReport">Purchase Report</a></li>-->
+			      </ul>
+			    </li>
+	      </ul>
+	  
+	  
+	  
+	<!--  <div class="ui accordion">
+	    <a class="title item">Masters  <i class="dropdown icon"></i></a>
+	    <div class="content">
+	      <a class="item menu-sub" href="customerMaster">Customer Master</a>
+	      <a class="item menu-sub" href="vendorMaster">Vendor Master</a>	      
+	      <a class="item menu-sub" href="productCategoryMaster">Product Category Master</a>
+	      <a class="item menu-sub" href="productMaster">Product Master</a>
+	      	      <a class="item menu-sub" href="productRevMaster">Product Revisions</a>
+	    </div>
+	  </div>
+	  
+	  <div class="ui accordion">
+	    <a class="title item" href="listPurchase">Purchases  </a>
+	    
+	  </div>
+	  
+	  <div class="ui accordion">
+	    <a class="title item" href="addBilling">Sales/Billing </a>
+	    
+	  </div>
+	   <div class="ui accordion">
+	    <a class="title item">Reports  <i class="dropdown icon"></i></a>
+	    <div class="content">
+	    
+	      <a class="item menu-sub" href="inventoryReport">Current Inventory</a>    
+	      	      <a class="item menu-sub" href="salesReport">Sales Report</a>    
+	      	      <a class="item menu-sub" href="purchaseReport">Purchase Report</a>    
+	      
+	    
+	   
+	   
+	   
+	      <a class="item menu-sub" href="creditNoteReport">Credit Note Report</a> 
+	      <a class="item menu-sub" href="invoiceGstReport">Invoice GST Report</a> 
+	      <a class="item menu-sub" href="creditNoteGstReport">Credit Note GST Report</a>
+	      <a class="item menu-sub" href="ledgerReport">Ledger Report</a>    
+	    </div> 
+	  </div>-->
+	</div>
+	<script th:src="@{/js/pagejs/deafaultMenu.js}"></script>	
+
+</body>
+</html>
